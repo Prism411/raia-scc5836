@@ -22,3 +22,4 @@ video/__pycache__/
 video/etapa2/trechos/
 video/etapa2/tmp/
 video/etapa2/*.mp4
+entregas/*/pacote/

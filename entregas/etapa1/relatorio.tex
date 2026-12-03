@@ -1,79 +1,84 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
+\documentclass[11pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage[brazil]{babel}
-\usepackage{lmodern}
-\usepackage[a4paper,margin=2.2cm]{geometry}
-\usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{xcolor}
-\usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
-\usepackage{caption}
+\usepackage{amsmath,amssymb}
 \usepackage{subcaption}
 \usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
-\usepackage{float}
-\usepackage{amsmath}
+
 \usepackage{newunicodechar}
-\usepackage{microtype}
-\usepackage{titlesec}
-\usepackage{fancyhdr}
+\usepackage{icmc-estilo}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\usepackage[colorlinks=true,linkcolor=redeGum,citecolor=icmcmedio,urlcolor=redeGum]{hyperref}
+\usepackage[alf,abnt-emphasize=bf,abnt-etal-cite=2,abnt-etal-list=0]{abntex2cite}
 \newunicodechar{√}{\ensuremath{\surd}}
-\newunicodechar{м}{m}\newunicodechar{о}{o}\newunicodechar{а}{a}\newunicodechar{т}{t}
-
-\definecolor{raia}{HTML}{0B3D91}
-\definecolor{ciano}{HTML}{1AA7B5}
-\captionsetup{font=small,labelfont={bf,color=raia},format=hang}
-\titleformat{\section}{\large\bfseries\color{raia}}{\thesection}{0.6em}{}[{\color{raia!35}\titlerule[0.6pt]}]
-\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{raia}}{}{0pt}{}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{raia!70}RAIA: natação universitária InterUSP e TUSCA}
-\fancyhead[R]{\small\color{raia!70}SCC5836, 1ª entrega}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\setlength{\headheight}{14pt}
-\newcommand{\moldura}[2][\linewidth]{{\setlength{\fboxsep}{2pt}\setlength{\fboxrule}{0.7pt}%
-  \fcolorbox{raia!40}{white}{\includegraphics[width=\dimexpr#1-5.4pt\relax]{#2}}}}
-\setlist{itemsep=1pt,topsep=3pt}
-\graphicspath{{figs/}}
-
-\title{\textbf{RAIA}: exploração visual da natação universitária InterUSP e TUSCA (2023--2026)\\[4pt]
-\large Projeto de Visualização Computacional --- 1ª entrega}
-\author{Jáder Louis de Souza Gonçalves \quad Nº USP 17753116\\
-\small SCC5836 --- Visualização Computacional --- ICMC-USP --- 2026/2}
-\date{15 de novembro de 2026}
 
 
+\newcommand{\secref}[1]{\hyperref[#1]{Seção~\ref*{#1}}}
+\newcommand{\tabref}[1]{\hyperref[#1]{Tabela~\ref*{#1}}}
+\newcommand{\figref}[1]{\hyperref[#1]{Figura~\ref*{#1}}}
+\renewcommand{\inst}[1]{}
+\newcommand{\lnk}[1]{\href{https://#1}{\texttt{#1}}}
+\newcommand{\linkvideo}{\lnk{www.youtube.com/watch?v=95Qi5o8GiNw}}
+
+% cores do pipeline da 1ª entrega
+\definecolor{raia}{HTML}{223550}
+\definecolor{ciano}{HTML}{257DE0}
+% captura emoldurada com destaques numerados; coordenadas de 0 a 1 a partir do canto superior esquerdo
 \definecolor{destaque}{HTML}{FFD23F}
-% figura emoldurada com destaques numerados; coordenadas de 0 a 1 a partir do canto superior esquerdo
-\newcommand{\anotada}[3][\linewidth]{{\setlength{\fboxsep}{2pt}\setlength{\fboxrule}{0.7pt}%
-  \fcolorbox{raia!40}{white}{\begin{tikzpicture}
-    \node[inner sep=0, anchor=south west] (img) {\includegraphics[width=\dimexpr#1-5.4pt\relax]{#2}};
+\newcommand{\anotada}[3][\linewidth]{{\setlength{\fboxsep}{1.5pt}\setlength{\fboxrule}{0.6pt}%
+  \fcolorbox{icmclinha}{white}{\begin{tikzpicture}
+    \node[inner sep=0, anchor=south west] (img) {\includegraphics[width=\dimexpr#1-4.2pt\relax]{#2}};
     \begin{scope}[x={(img.south east)}, y={(img.north west)}]#3\end{scope}
   \end{tikzpicture}}}}
 \newcommand{\destaque}[5]{%
   \draw[destaque, line width=1.1pt, rounded corners=1.5pt] ({#1},{1-#2}) rectangle ({#3},{1-#4});
-  \node[circle, fill=destaque, draw=raia, line width=0.4pt, text=raia, font=\sffamily\bfseries\scriptsize,
+  \node[circle, fill=destaque, draw=icmcescuro, line width=0.4pt, text=icmcescuro, font=\sffamily\bfseries\scriptsize,
         inner sep=0pt, minimum size=3.6mm] at ({#1},{1-#2}) {#5};}
-\DeclareRobustCommand{\marca}[1]{\tikz[baseline=-0.6ex]\node[circle, fill=destaque, draw=raia, line width=0.3pt, text=raia,
+\DeclareRobustCommand{\marca}[1]{\tikz[baseline=-0.6ex]\node[circle, fill=destaque, draw=icmcescuro, line width=0.3pt, text=icmcescuro,
   font=\sffamily\bfseries\tiny, inner sep=0pt, minimum size=2.9mm]{#1};}
+\graphicspath{{figs/}}
+\setlist{itemsep=1pt,topsep=3pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Z}{>{\raggedright\arraybackslash}X}
+
+\usepackage{float}
+\usepackage{caption}
+\newcommand{\moldura}[2][\linewidth]{{\setlength{\fboxsep}{1.5pt}\setlength{\fboxrule}{0.6pt}%
+  \fcolorbox{icmclinha}{white}{\includegraphics[width=\dimexpr#1-4.2pt\relax]{#2}}}}
+\newunicodechar{м}{m}\newunicodechar{о}{o}\newunicodechar{а}{a}\newunicodechar{т}{t}
+\sloppy
+
+\title{RAIA: exploração visual da natação universitária\\ InterUSP e TUSCA (2023--2026)}
+
+\author{Jáder Louis de Souza Gonçalves \quad (nº USP 17753116)}
+
+\address{Instituto de Ciências Matemáticas e de Computação (ICMC)\\
+  Universidade de São Paulo (USP), São Carlos, SP, Brasil
+  \email{jaderlouis@usp.br}
+}
 
 \begin{document}
-\maketitle
-\thispagestyle{empty}
 
-\begin{abstract}
+\maketitle
+
+\begin{resumo}
 A RAIA reúne os resultados de natação das duas maiores competições universitárias paulistas, o InterUSP e o TUSCA,
 entre 2023 e 2026, num único conjunto de dados com 142 provas, 1.816 resultados e 504 atletas. O conjunto foi
 construído a partir das súmulas oficiais e é explorado num sistema web com uma piscina 3D e visualizações
 interativas em d3. Esta primeira entrega descreve os dados, o pré-processamento e quatro questões de investigação,
-respondidas com sete técnicas de visualização. O sistema está em \url{https://raia.jaderlouis.com.br}; o código e os dados, em \url{https://github.com/Prism411/raia-scc5836}; e o vídeo de apresentação, em \url{https://www.youtube.com/watch?v=95Qi5o8GiNw}.
-\end{abstract}
+respondidas com sete técnicas de visualização. Sistema: \lnk{raia.jaderlouis.com.br}; código e dados:
+\lnk{github.com/Prism411/raia-scc5836}; vídeo: \linkvideo.
+\end{resumo}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Introdução}\label{sec:intro}
 
-\paragraph{Contextualização.} A natação competitiva segue as regras da World Aquatics~\cite{wa-regras}, adotadas
+\paragraph{Contextualização.} A natação competitiva segue as regras da World Aquatics~\cite{waregras}, adotadas
 no Brasil pela Confederação Brasileira de Desportos Aquáticos (CBDA)~\cite{cbda} e, em São Paulo, pela Federação
 Aquática Paulista (FAP)~\cite{fap}. No esporte universitário, além dos Jogos Universitários Brasileiros da
 CBDU~\cite{cbdu}, as competições entre atléticas reúnem centenas de nadadores por ano. Duas das maiores do estado
@@ -102,26 +107,22 @@ próximos passos.
 \section{Conjunto de dados e questões}\label{sec:dados}
 
 \paragraph{Conjunto de dados.} Os resultados vêm das páginas públicas do EBAN Swim, que publica as súmulas oficiais
-do InterUSP~\cite{eban-interusp} e do TUSCA~\cite{eban-tusca}. A Tabela~\ref{tab:dados} resume o conjunto.
+do InterUSP~\cite{ebaninterusp} e do TUSCA~\cite{ebantusca}. A Tabela~\ref{tab:dados} resume o conjunto.
 Cada resultado tem colocação, atleta, equipe, tempo, pontos, categoria (oficial ou extra) e situação
 (válido, desclassificado ou não terminou); cada prova tem competição, ano, sexo, distância, estilo, se é
 revezamento ou demonstração, recorde vigente e vencedor.
 
-\begin{table}[H]
-\centering\small
-\begin{tabular}{lll}
-\toprule
-Entidade & Quantidade & Variáveis \\
-\midrule
-Provas (finais) & 142 & competição, ano (2023--2026), sexo, distância, estilo, revezamento, recorde \\
-Resultados & 1.816 & colocação, tempo (s), pontos, categoria, situação \\
-Atletas únicos & 504 & nome, sexo, equipe, competições, anos (45 nadaram nas duas) \\
-Equipes & 19 & 9 no InterUSP e 12 no TUSCA (POLI e CAASO nas duas) \\
-\bottomrule
-\end{tabular}
+\begin{table}[htbp]\footnotesize
 \caption{O conjunto de dados. Variáveis categóricas (competição, equipe, estilo, sexo), ordinais (ano,
 colocação) e quantitativas (tempo, pontos, Índice Técnico).}
 \label{tab:dados}
+\begin{tabularx}{\linewidth}{@{}L{2.2cm}?L{1.9cm}?Z@{}}
+\linhacab \cab{Entidade} & \cab{Quantidade} & \cab{Variáveis}\folga\folgabaixo\\
+Provas (finais) & 142 & competição, ano (2023--2026), sexo, distância, estilo, revezamento, recorde\\\linhafina
+Resultados & 1.816 & colocação, tempo (s), pontos, categoria, situação\\\linhafina
+Atletas únicos & 504 & nome, sexo, equipe, competições, anos (45 nadaram nas duas)\\\linhafina
+Equipes & 19 & 9 no InterUSP e 12 no TUSCA (POLI e CAASO nas duas)\\\fimtabela
+\end{tabularx}
 \end{table}
 
 Como tempos de provas diferentes não são comparáveis, uso uma variável derivada, o \textbf{Índice Técnico (IT)}:
@@ -129,7 +130,7 @@ Como tempos de provas diferentes não são comparáveis, uso uma variável deriv
 \mathrm{IT} = 1000 \left(\frac{t_{\text{ref}}}{t}\right)^3,
 \]
 em que $t$ é o tempo do resultado e $t_{\text{ref}}$ é a melhor marca da base para a mesma prova e sexo. A forma
-cúbica segue a pontuação da World Aquatics~\cite{wa-points}, com a melhor marca da base no lugar do recorde mundial:
+cúbica segue a pontuação da World Aquatics~\cite{wapoints}, com a melhor marca da base no lugar do recorde mundial:
 o melhor resultado vale 1000 e cada 1\% a mais de tempo custa cerca de 3\% do índice.
 
 \paragraph{Questões.} Uma análise preliminar das súmulas levou a quatro questões de investigação:
@@ -147,7 +148,7 @@ planilha, e o InterUSP 2026 e o TUSCA 2023--2026 vêm em PDF (108 arquivos). O s
 (Python) transforma essas fontes no arquivo \texttt{natacao.json} que a interface lê, em sete etapas
 (Figura~\ref{fig:pipeline}).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[
@@ -265,31 +266,27 @@ planilha, e o InterUSP 2026 e o TUSCA 2023--2026 vêm em PDF (108 arquivos). O s
 
 \section{Análise visual}\label{sec:analise}
 
-O sistema é uma página web única (React, d3~\cite{d3} e three.js~\cite{threejs}). Na análise, os filtros por
+O sistema é uma página web única (React, d3~\cite{bostock2011d3} e three.js~\cite{threejs}). Na análise, os filtros por
 competição, ano, sexo, prova e equipe, a cor por equipe, competição ou estilo, as dicas ao passar o mouse e a
 ficha de cada atleta ao clicar seguem o mantra ``visão geral primeiro, zoom e filtro, detalhes sob
-demanda''~\cite{shneiderman}. As cores seguem a paleta de Okabe e Ito~\cite{okabe-ito}, segura para daltonismo, e um
+demanda''~\cite{shneiderman1996eyes}. As cores seguem a paleta de Okabe e Ito~\cite{okabeito2008}, segura para daltonismo, e um
 simulador de daltonismo no topo da página aplica protanopia, deuteranopia, tritanopia ou acromatopsia à página
-inteira. A escolha de cada técnica parte do tipo de dado e da tarefa~\cite{munzner}; a Tabela~\ref{tab:visoes} resume as
+inteira. A escolha de cada técnica parte do tipo de dado e da tarefa~\cite{munzner2014}; a Tabela~\ref{tab:visoes} resume as
 técnicas e a questão que cada uma responde.
 
-\begin{table}[H]
-\centering\small
-\begin{tabular}{p{3.3cm}p{4.4cm}p{1.1cm}p{5.6cm}}
-\toprule
-Visão & Técnica & Questão & Por que essa técnica \\
-\midrule
-Nível & \emph{ridgeline} de densidades & Q1 & compara a distribuição inteira do IT entre 8 edições, sem perder a forma \\
-Enxame & \emph{beeswarm} (um ponto por resultado) & Q2 & mostra cada resultado e os \emph{outliers}, sem esconder a dispersão numa média \\
-Ranking & \emph{bump chart} & Q3 & posição ordinal das equipes ao longo dos anos \\
-Equipe $\times$ prova & matriz (mapa de calor) reordenável & Q3 & duas variáveis categóricas e uma quantitativa; a reordenação revela blocos~\cite{behrisch} \\
-Raio-X & barras empilhadas no tempo (fita), linhas e faixas & Q4 & decompõe o tempo da prova em fases \\
-Arena 3D & animação da final em 3D & Q4 & mostra a prova como ela acontece, com placar e telemetria \\
-Ficha do atleta & linha (trajetória) e radar & --- & detalhe sob demanda de um atleta \\
-\bottomrule
-\end{tabular}
+\begin{table}[htbp]\footnotesize
 \caption{Técnicas de visualização da 1ª entrega.}
 \label{tab:visoes}
+\begin{tabularx}{\linewidth}{@{}L{2.3cm}?L{3.6cm}?L{1.1cm}?Z@{}}
+\linhacab \cab{Visão} & \cab{Técnica} & \cab{Questão} & \cab{Por que essa técnica}\folga\folgabaixo\\
+Nível & \emph{ridgeline} de densidades & Q1 & compara a distribuição inteira do IT entre 8 edições, sem perder a forma\\\linhafina
+Enxame & \emph{beeswarm} (um ponto por resultado) & Q2 & mostra cada resultado e os \emph{outliers}, sem esconder a dispersão numa média\\\linhafina
+Ranking & \emph{bump chart} & Q3 & posição ordinal das equipes ao longo dos anos\\\linhafina
+Equipe $\times$ prova & matriz (mapa de calor) reordenável & Q3 & duas variáveis categóricas e uma quantitativa; a reordenação revela blocos~\cite{behrisch2016}\\\linhafina
+Raio-X & barras empilhadas no tempo (fita), linhas e faixas & Q4 & decompõe o tempo da prova em fases\\\linhafina
+Arena 3D & animação da final em 3D & Q4 & mostra a prova como ela acontece, com placar e telemetria\\\linhafina
+Ficha do atleta & linha (trajetória) e radar & --- & detalhe sob demanda de um atleta\\\fimtabela
+\end{tabularx}
 \end{table}
 
 \paragraph{Q1 e Q2: nível técnico.} O \emph{ridgeline} (Figura~\ref{fig:nivel}) empilha a densidade do IT de cada
@@ -302,14 +299,14 @@ voltou ao nível de 2023 em 2026 (863). O enxame (Figura~\ref{fig:enxame}) mostr
 competição: a mediana do IT é 529 no InterUSP e 547 no TUSCA, uma diferença pequena diante da dispersão dentro de
 cada competição.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \anotada[.8\linewidth]{obs-ridge.png}{\destaque{0.005}{0.07}{0.40}{0.135}{1}\destaque{0.535}{0.255}{0.595}{0.61}{2}\destaque{0.005}{0.70}{0.995}{0.79}{3}}
 \caption{Nível (Q1): densidade do Índice Técnico por edição, InterUSP em azul e TUSCA em amarelo. \marca{1} Filtros de competição, ano, sexo e prova. \marca{2} A linha tracejada liga as medianas do InterUSP: 556, 512 e 524. \marca{3} TUSCA 2024: a distribuição inteira desce, inclusive o topo.}
 \label{fig:nivel}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \anotada[.8\linewidth]{obs-swarm.png}{\destaque{0.005}{0.225}{0.995}{0.285}{1}\destaque{0.31}{0.075}{0.50}{0.105}{2}\destaque{0.86}{0.30}{0.995}{0.35}{3}}
 \caption{Enxame (Q2): cada ponto é um resultado, colorido pela competição. \marca{1} Uma linha por prova, com os resultados pelo IT. \marca{2} Modo de cor (competição, equipe ou estilo). \marca{3} Os melhores resultados, com IT perto de 1.000. Passar o mouse mostra atleta e tempo; clicar abre a ficha.}
@@ -324,7 +321,7 @@ ordenada por similaridade, ela revela blocos de especialização: a CAASO soma 3
 38\% do 400 m livre, enquanto a POLI lidera três das quatro provas de 50 m (no 50 m livre fica a dois pontos da CAASO), o 100 m medley e o 4$\times$50 m livre, e a
 UFSCAR aparece entre as três primeiras em quase todas as provas sem liderar nenhuma isoladamente.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{subfigure}{.49\linewidth}\anotada{obs-bump.png}{\destaque{0.07}{0.21}{0.95}{0.30}{1}\destaque{0.07}{0.315}{0.95}{0.345}{2}\destaque{0.07}{0.605}{0.15}{0.64}{3}\destaque{0.60}{0.60}{0.93}{0.80}{4}}\caption{Ranking por edição. \marca{1} InterUSP: POLI e MED PINHEIROS alternam o 1º lugar. \marca{2} MED RIBEIRÃO sempre em 3º. \marca{3} TUSCA 2023: POLI campeã. \marca{4} LAP sobe do 5º ao 1º lugar em 2026.}\label{fig:ranking}\end{subfigure}\hfill
 \begin{subfigure}{.49\linewidth}\anotada{obs-matrix.png}{\destaque{0.185}{0.16}{0.29}{0.19}{1}\destaque{0.62}{0.27}{0.80}{0.295}{2}\destaque{0.18}{0.30}{0.45}{0.33}{3}}\caption{Pontos por equipe e prova. \marca{1} Ordem pelo total ou por similaridade. \marca{2} CAASO lidera o 200 e o 400 m livre. \marca{3} POLI lidera o 50 m costas, o 50 m peito e o 50 m borboleta.}\label{fig:matriz}\end{subfigure}
@@ -332,7 +329,7 @@ UFSCAR aparece entre as três primeiras em quase todas as provas sem liderar nen
 \end{figure}
 
 \paragraph{Q4: fases da prova.} As súmulas não têm parciais, então o Raio-X estima as fases (reação, voo,
-submerso, nado, viradas e chegada) com um modelo calibrado por médias de finalistas de elite~\cite{arellano}, que escala cada
+submerso, nado, viradas e chegada) com um modelo calibrado por médias de finalistas de elite~\cite{arellano1994}, que escala cada
 fase pelo nível do nadador (tempo de referência $\div$ tempo); esses valores aparecem marcados como estimados na
 interface. A fita (Figura~\ref{fig:raiox}a) mostra as fases de cada finalista lado a lado, e o modo ``todas as
 provas'' (Figura~\ref{fig:raiox}b) compara cada métrica entre todas as finais. Somando todas as provas
@@ -340,7 +337,7 @@ individuais, a perda de tempo para a referência de elite fica em 57\% no nado, 
 A Arena 3D (Figura~\ref{fig:arena}) anima a final escolhida com o visitante numa das raias, com câmeras de
 transmissão, placar e telemetria ao vivo.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{subfigure}{.49\linewidth}\anotada{raiox-fita.png}{\destaque{0.005}{0.165}{0.995}{0.225}{1}\destaque{0.10}{0.325}{0.83}{0.355}{2}\destaque{0.10}{0.555}{0.94}{0.585}{3}}\caption{Fita de uma final. \marca{1} Telemetria do nadador escolhido. \marca{2} Referência de elite (PRO). \marca{3} As fases de cada finalista: reação, voo, submerso e nado.}\end{subfigure}\hfill
 \begin{subfigure}{.49\linewidth}\anotada{raiox-todas.png}{\destaque{0.635}{0.12}{0.69}{0.15}{1}\destaque{0.015}{0.365}{0.045}{0.405}{2}\destaque{0.052}{0.21}{0.072}{0.55}{3}}\caption{Saída até 15 m em todas as provas. \marca{1} Métrica comparada. \marca{2} Referência PRO. \marca{3} Mediana da prova.}\end{subfigure}
@@ -348,7 +345,7 @@ transmissão, placar e telemetria ao vivo.
 \label{fig:raiox}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{subfigure}{.49\linewidth}\anotada{arena.png}{\destaque{0.01}{0.085}{0.29}{0.125}{1}\destaque{0.005}{0.185}{0.18}{0.47}{2}\destaque{0.80}{0.085}{0.995}{0.41}{3}\destaque{0.245}{0.935}{0.755}{0.985}{4}}\caption{Arena 3D. \marca{1} Placar e cronômetro. \marca{2} Telemetria ao vivo. \marca{3} Classificação parcial. \marca{4} Câmeras e controles.}\label{fig:arena}\end{subfigure}\hfill
 \begin{subfigure}{.49\linewidth}\anotada{ficha-atleta.png}{\destaque{0.725}{0.08}{0.995}{0.27}{1}\destaque{0.725}{0.28}{0.995}{0.52}{2}\destaque{0.725}{0.54}{0.995}{0.79}{3}}\caption{Ficha do atleta. \marca{1} Medalhas e pontos. \marca{2} Trajetória do IT por ano e competição. \marca{3} Perfil por estilo.}\label{fig:ficha}\end{subfigure}
@@ -386,27 +383,6 @@ A segunda etapa vai aprofundar a análise de atletas e equipes com duas novas qu
 isso, entram novas visualizações coordenadas às atuais e novos mecanismos de interação entre as visões, além de
 uma estimativa das chances de um nadador numa final a partir do seu tempo.
 
-\begin{thebibliography}{99}\small
-\bibitem{eban-interusp} EBAN Swim. Resultados do InterUSP 2023, 2024, 2025 e 2026.
-\url{https://ebanswim.com.br/interusp-2023/} (e páginas de 2024 a 2026). Acesso em nov.~2026.
-\bibitem{eban-tusca} EBAN Swim. Resultados do TUSCA 2023, 2024, 2025 e 2026.
-\url{https://ebanswim.com.br/tusca-2023/}, \url{https://ebanswim.com.br/tusca-2024/},
-\url{https://ebanswim.com.br/tusca-2025-2/}, \url{https://ebanswim.com.br/tusca-central-2026/}. Acesso em nov.~2026.
-\bibitem{wa-regras} World Aquatics. \emph{Competition Regulations: Swimming Rules (SW)}. \url{https://www.worldaquatics.com/swimming/rules}. Acesso em nov.~2026.
-\bibitem{cbda} Confederação Brasileira de Desportos Aquáticos (CBDA). \emph{Regras oficiais de natação} e regulamentos de competição. \url{https://www.cbda.org.br}. Acesso em nov.~2026.
-\bibitem{fap} Federação Aquática Paulista (FAP). \url{https://www.aquaticapaulista.org.br}. Acesso em nov.~2026.
-\bibitem{cbdu} Confederação Brasileira do Desporto Universitário (CBDU). Jogos Universitários Brasileiros (JUBs). \url{https://www.cbdu.org.br}. Acesso em nov.~2026.
-\bibitem{arellano} R. Arellano, P. Brown, J. Cappaert, R. C. Nelson. Analysis of 50-, 100-, and 200-m freestyle swimmers at the 1992 Olympic Games. \emph{Journal of Applied Biomechanics}, 10(2):189--199, 1994.
-\bibitem{wa-points} World Aquatics. \emph{World Aquatics Points}. \url{https://www.worldaquatics.com/swimming/points}.
-\bibitem{d3} M. Bostock, V. Ogievetsky, J. Heer. D$^3$: Data-Driven Documents. \emph{IEEE TVCG}, 17(12):2301--2309, 2011.
-\bibitem{threejs} three.js --- JavaScript 3D library. \url{https://threejs.org}.
-\bibitem{shneiderman} B. Shneiderman. The eyes have it: a task by data type taxonomy for information
-visualizations. \emph{IEEE Symposium on Visual Languages}, p.~336--343, 1996.
-\bibitem{okabe-ito} M. Okabe, K. Ito. \emph{Color Universal Design (CUD): how to make figures and presentations that
-are friendly to colorblind people}. 2008. \url{https://jfly.uni-koeln.de/color/}.
-\bibitem{behrisch} M. Behrisch et al. Matrix reordering methods for table and network visualization.
-\emph{Computer Graphics Forum}, 35(3):693--716, 2016.
-\bibitem{munzner} T. Munzner. \emph{Visualization Analysis and Design}. CRC Press, 2014.
-\end{thebibliography}
+\bibliography{referencias}
 
 \end{document}
