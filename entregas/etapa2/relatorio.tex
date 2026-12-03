@@ -1,0 +1,370 @@
+\documentclass[11pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{subcaption}
+\usepackage{enumitem}
+
+\usepackage{newunicodechar}
+\usepackage{icmc-estilo}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\usepackage[colorlinks=true,linkcolor=redeGum,citecolor=icmcmedio,urlcolor=redeGum]{hyperref}
+\usepackage[alf,abnt-emphasize=bf,abnt-etal-cite=2,abnt-etal-list=0]{abntex2cite}
+\newunicodechar{√}{\ensuremath{\surd}}
+
+\input{numeros}
+
+\newcommand{\secref}[1]{\hyperref[#1]{Seção~\ref*{#1}}}
+\newcommand{\tabref}[1]{\hyperref[#1]{Tabela~\ref*{#1}}}
+\newcommand{\figref}[1]{\hyperref[#1]{Figura~\ref*{#1}}}
+\renewcommand{\inst}[1]{}
+\newcommand{\lnk}[1]{\href{https://#1}{\texttt{#1}}}
+\newcommand{\linkvideo}{\lnk{github.com/Prism411/raia-scc5836/releases/tag/v2.0.0}}
+
+% cores do pipeline da 1ª entrega
+\definecolor{raia}{HTML}{223550}
+\definecolor{ciano}{HTML}{257DE0}
+% captura emoldurada com destaques numerados; coordenadas de 0 a 1 a partir do canto superior esquerdo
+\definecolor{destaque}{HTML}{FFD23F}
+\newcommand{\anotada}[3][\linewidth]{{\setlength{\fboxsep}{1.5pt}\setlength{\fboxrule}{0.6pt}%
+  \fcolorbox{icmclinha}{white}{\begin{tikzpicture}
+    \node[inner sep=0, anchor=south west] (img) {\includegraphics[width=\dimexpr#1-4.2pt\relax]{#2}};
+    \begin{scope}[x={(img.south east)}, y={(img.north west)}]#3\end{scope}
+  \end{tikzpicture}}}}
+\newcommand{\destaque}[5]{%
+  \draw[destaque, line width=1.1pt, rounded corners=1.5pt] ({#1},{1-#2}) rectangle ({#3},{1-#4});
+  \node[circle, fill=destaque, draw=icmcescuro, line width=0.4pt, text=icmcescuro, font=\sffamily\bfseries\scriptsize,
+        inner sep=0pt, minimum size=3.6mm] at ({#1},{1-#2}) {#5};}
+\DeclareRobustCommand{\marca}[1]{\tikz[baseline=-0.6ex]\node[circle, fill=destaque, draw=icmcescuro, line width=0.3pt, text=icmcescuro,
+  font=\sffamily\bfseries\tiny, inner sep=0pt, minimum size=2.9mm]{#1};}
+\graphicspath{{figs/}}
+\setlist{itemsep=1pt,topsep=3pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Z}{>{\raggedright\arraybackslash}X}
+
+\sloppy
+
+\title{RAIA: visões coordenadas da natação universitária\\ InterUSP e TUSCA (2023--2026)}
+
+\author{Jáder Louis de Souza Gonçalves \quad (nº USP 17753116)}
+
+\address{Instituto de Ciências Matemáticas e de Computação (ICMC)\\
+  Universidade de São Paulo (USP), São Carlos, SP, Brasil
+  \email{jaderlouis@usp.br}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{resumo}
+A RAIA reúne os resultados de natação do InterUSP e do TUSCA entre 2023 e 2026 numa base única, com 142 provas,
+1.816 resultados e 504 atletas, explorada num sistema web com uma piscina 3D e visualizações interativas. A
+primeira entrega respondeu a quatro questões sobre nível técnico, competições, equipes e fases da prova. Esta
+segunda entrega acrescenta duas questões, sobre perfis de atletas e concentração de pontos nas equipes, quatro
+visualizações novas (mapa de perfis por PCA e k-means, coordenadas paralelas, diagrama de cordas e curvas de
+Lorenz), uma calculadora de chances e gráficos presos ao tempo da prova na arena 3D. As visões passam a ser
+coordenadas: duas ficam lado a lado, e uma seleção feita em qualquer uma delas redesenha as demais, por pincel,
+consulta dinâmica, laço, zoom semântico, clique e passagem do mouse. Os perfis existem, mas a separação entre eles
+é fraca, e em quase todas as equipes uma minoria de atletas faz a maior parte dos pontos. Sistema:
+\lnk{raia.jaderlouis.com.br}; código e dados: \lnk{github.com/Prism411/raia-scc5836}; vídeo:
+\linkvideo.
+\end{resumo}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introdução}
+\label{sec:intro}
+
+O InterUSP, disputado entre as atléticas da USP, e o TUSCA, o torneio universitário de São Carlos, são duas das
+maiores competições universitárias de natação do estado de São Paulo. As duas seguem as regras da World
+Aquatics~\cite{waregras} e publicam súmulas com colocação, tempo e pontos de cada nadador, mas como PDFs
+isolados, uma prova por arquivo~\cite{ebaninterusp,ebantusca}. Com elas não dá para responder perguntas simples
+sobre o nível, as equipes ou os atletas.
+
+Na \textbf{1ª entrega}, essas súmulas viraram uma base única, explorada com sete técnicas de visualização para
+responder a quatro questões (Q1 a Q4, \secref{sec:dados}). A mediana do nível não sobe; as duas competições têm
+nível parecido; o InterUSP é um duelo entre POLI e MED PINHEIROS, enquanto o TUSCA é mais disputado; e a maior parte
+da perda de tempo para a elite está no nado. A entrega terminou apontando duas direções: os perfis dos atletas e
+a concentração dos pontos nas equipes.
+
+Esta \textbf{2ª entrega} segue essas direções com duas questões novas (Q5 e Q6), quatro visualizações novas,
+sete mecanismos de interação que afetam mais de uma visão e uma calculadora de chances
+(\figref{fig:visao}). A \secref{sec:dados} resume os dados e as questões; a \secref{sec:prep}, o
+pré-processamento e as variáveis novas; a \secref{sec:antes}, as visões da 1ª entrega; a \secref{sec:novo}, o
+conteúdo novo; a \secref{sec:resp}, as respostas a Q5 e Q6; e a \secref{sec:disc}, a discussão, as limitações e
+as lições.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{visao-geral}}
+\caption{Visão geral da RAIA. Em cima, o caminho das súmulas às respostas. Embaixo, a coordenação: as oito visões
+do Observatório leem e escrevem um único estado de seleção; as quatro visões novas (azul) trazem os seus próprios
+modos de selecionar, e qualquer seleção redesenha as outras sete.}
+\label{fig:visao}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conjunto de dados e questões}
+\label{sec:dados}
+
+Os resultados vêm das páginas públicas do EBAN Swim, que publica as súmulas oficiais das duas
+competições~\cite{ebaninterusp,ebantusca} (\tabref{tab:dados}). Tempos de provas diferentes são comparados pelo
+\textbf{Índice Técnico (IT)}, $\mathrm{IT} = 1000\,(t_{\text{ref}}/t)^3$, em que $t_{\text{ref}}$ é a melhor
+marca da base para a mesma prova e sexo, na forma da pontuação da World Aquatics~\cite{wapoints}: o melhor
+resultado vale 1000.
+
+\begin{table}[htbp]\footnotesize
+\caption{O conjunto de dados.}
+\label{tab:dados}
+\begin{tabularx}{\linewidth}{@{}L{2.2cm}?L{1.9cm}?Z@{}}
+\linhacab \cab{Entidade} & \cab{Quantidade} & \cab{Variáveis}\folga\folgabaixo\\
+Provas (finais) & 142 & competição, ano (2023--2026), sexo, distância, estilo, revezamento, recorde\\\linhafina
+Resultados & 1.816 & colocação, tempo (s), pontos, categoria (oficial ou extra), situação\\\linhafina
+Atletas únicos & 504 & nome, sexo, equipe, competições e anos (45 nadaram nas duas competições)\\\linhafina
+Equipes & 19 & 9 no InterUSP e 12 no TUSCA (POLI e CAASO nas duas)\\\fimtabela
+\end{tabularx}
+\end{table}
+
+As quatro questões da 1ª entrega continuam, e duas são novas:
+\begin{enumerate}[label=\textbf{Q\arabic*},leftmargin=2.2em]
+  \item O nível técnico está subindo ao longo das edições?
+  \item O InterUSP e o TUSCA têm o mesmo nível técnico?
+  \item Que equipes dominam cada prova, e isso muda com o tempo?
+  \item Onde um nadador perde tempo em relação à elite: na saída, nas viradas ou no nado?
+  \item \textbf{(nova)} Existem perfis de atletas, como especialistas num estilo, fundistas ou nadadores versáteis?
+  \item \textbf{(nova)} Os pontos de cada equipe dependem de poucos atletas?
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Pré-processamento}
+\label{sec:prep}
+
+O script \texttt{dados/construir.py} transforma a planilha do InterUSP 2023--2025 e as 108 súmulas em PDF no
+arquivo \texttt{natacao.json} lido pela interface, nas mesmas sete etapas da 1ª entrega (\figref{fig:pipeline}):
+extração com \texttt{pdftotext} e expressões regulares, correção de codificação, remoção dos CPFs que aparecem
+nas súmulas do TUSCA 2026, normalização de equipes e tempos, ligação do mesmo atleta entre edições (Levenshtein
+sobre o último nome) e validação dos totais por equipe contra a classificação geral (65 de 71 linhas conferem).
+
+\begin{figure}[t]
+\centering
+\input{pipeline}
+\end{figure}
+
+\titulinho{Variáveis novas.} Para Q5, cada atleta com resultado individual vira um vetor de oito variáveis,
+calculadas a partir do seu melhor IT em cada prova: nível (IT médio), especialização em cada um dos cinco estilos
+(melhor IT no estilo menos o nível, em centenas de pontos), distância média das provas ($\log_2$ da distância
+sobre 50 m) e versatilidade ($\log_2$ de 1 mais o número de provas). As variáveis são padronizadas, projetadas em
+duas dimensões por PCA e agrupadas por k-means ($k=4$ por padrão, ajustável na interface). Cada grupo recebe um
+nome derivado do centróide: o nível (Elite, Intermediário ou Base) e o traço mais forte (um estilo, Fundo ou
+Versáteis). Para Q6, os pontos individuais de cada equipe são somados por atleta, e a desigualdade dessa
+distribuição é medida pela curva de Lorenz~\cite{lorenz1905} e pelo índice de Gini~\cite{gini1912} (0 quando todos
+somam igual, perto de 1 quando um atleta faz quase todos os pontos). A calculadora usa a variação típica de um
+nadador entre edições, estimada pelo desvio absoluto mediano dos atletas que repetiram a mesma prova em anos
+seguidos.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{As visões da 1ª entrega}
+\label{sec:antes}
+
+As visões da 1ª entrega continuam no sistema e agora participam das seleções coordenadas
+(\tabref{tab:visoes1}). Todas seguem o mantra ``visão geral primeiro, zoom e filtro, detalhes sob
+demanda''~\cite{shneiderman1996eyes}, com filtros por competição, ano, sexo, prova e equipe, dicas ao passar o mouse
+e a ficha do atleta ao clicar. A interface é escrita com d3~\cite{bostock2011d3} e three.js, sem ferramentas
+prontas de visualização.
+
+\begin{table}[htbp]\footnotesize
+\caption{Visões da 1ª entrega e o que cada uma respondeu.}
+\label{tab:visoes1}
+\begin{tabularx}{\linewidth}{@{}L{1.9cm}?L{3.3cm}?c?Z@{}}
+\linhacab \cab{Visão} & \cab{Técnica} & \cab{Questão} & \cab{O que mostrou}\folga\folgabaixo\\
+Nível & \textit{ridgeline} de densidades & Q1 & a mediana do IT cai até 2025 e volta em 2026; no InterUSP o topo melhora\\\linhafina
+Enxame & \textit{beeswarm} & Q2 & medianas de 547 (TUSCA) e 529 (InterUSP), com distribuições sobrepostas\\\linhafina
+Ranking & \textit{bump chart} & Q3 & InterUSP: POLI contra MED PINHEIROS; TUSCA: três campeões em quatro anos\\\linhafina
+Equipe × prova & matriz reordenável~\cite{behrisch2016} & Q3 & CAASO nas provas longas, POLI nas de 50 m\\\linhafina
+Raio-X & fita, linhas e faixas & Q4 & perda para a elite: 57\% no nado, 16\% na saída e 21\% nas viradas\\\linhafina
+Arena 3D & animação da final & Q4 & a prova como ela acontece, com placar e telemetria\\\fimtabela
+\end{tabularx}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conteúdo novo: visualizações e interações}
+\label{sec:novo}
+
+O Observatório agora mostra \textbf{duas visões lado a lado}, escolhidas entre as oito disponíveis, e todas
+compartilham o mesmo estado de seleção (\figref{fig:visao}): um conjunto de resultados selecionado numa visão é
+redesenhado em destaque em todas as outras, e o resto esmaece. A seleção vale também para atletas e equipes, que
+são derivados dos resultados selecionados, e o painel do topo resume quantos resultados, quantos atletas e o IT
+médio da seleção. As Tabelas~\ref{tab:novasvis} e~\ref{tab:novasint} listam o que é novo, com a justificativa de
+cada escolha a partir do tipo de dado e da tarefa~\cite{munzner2014}.
+
+\begin{table}[htbp]\footnotesize
+\caption{Visualizações novas. Todas são interativas e coordenadas às demais.}
+\label{tab:novasvis}
+\begin{tabularx}{\linewidth}{@{}L{1.9cm}?L{3.5cm}?c?Z@{}}
+\linhacab \cab{Visão nova} & \cab{Técnica} & \cab{Questão} & \cab{Por que essa técnica}\folga\folgabaixo\\
+Perfis & PCA + k-means, envoltórias e glifos & Q5 & oito variáveis por atleta não cabem num gráfico; a projeção mostra a estrutura de grupos, e os vetores das variáveis explicam os eixos\\\linhafina
+Coordenadas & coordenadas paralelas~\cite{inselberg1985} & Q5 & mostram o perfil de cada atleta em todas as provas sem reduzir a dimensão e permitem filtrar por faixa em cada eixo\\\linhafina
+Combinações & diagrama de cordas~\cite{krzywinski2009circos} & Q5 & quantos atletas nadam cada par de provas: uma matriz simétrica, lida pela espessura das cordas\\\linhafina
+Concentração & curvas de Lorenz e Gini & Q6 & a forma clássica de mostrar desigualdade de uma distribuição; compara equipes de tamanhos diferentes\\\linhafina
+Calculadora & curvas, histograma e faixas por ano & --- & leva os dados a uma pergunta prática: com o meu tempo, qual a chance de pódio?\\\linhafina
+Arena 3D & gráficos do Raio-X presos ao tempo & Q4 & coordena a animação da prova com as visões analíticas\\\fimtabela
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]\footnotesize
+\caption{Mecanismos de interação novos. Todos afetam mais de uma visão.}
+\label{tab:novasint}
+\begin{tabularx}{\linewidth}{@{}L{3.3cm}?L{3.6cm}?Z@{}}
+\linhacab \cab{Interação} & \cab{Tipo} & \cab{Efeito nas outras visões}\folga\folgabaixo\\
+Pincel no Enxame & \textit{linking + brushing}~\cite{buja1996} & o retângulo seleciona resultados; as outras visões destacam os mesmos resultados, atletas ou equipes\\\linhafina
+Faixa nos eixos das Coordenadas & consulta dinâmica~\cite{ahlberg1992} & uma faixa por prova filtra atletas, e o filtro vale para todas as visões\\\linhafina
+Laço nos Perfis & seleção livre & os atletas dentro do polígono são destacados na outra visão\\\linhafina
+Zoom semântico nos Perfis & zoom semântico & com mais zoom, os rótulos dos grupos dão lugar ao glifo e ao nome de cada atleta\\\linhafina
+Clique numa corda & \textit{linking} & seleciona os atletas que nadaram aquele par de provas\\\linhafina
+Legenda da Concentração & passagem do mouse ligada & realça a equipe nas duas visões; o clique a filtra em todas\\\linhafina
+Tempo na Calculadora e na Arena & consulta dinâmica & arrastar o tempo atualiza curvas, histograma e tabela; os gráficos da arena seguem o tempo da prova\\\fimtabela
+\end{tabularx}
+\end{table}
+
+\titulinho{Pincel.} Na \figref{fig:brush}, o pincel seleciona no Enxame os resultados com IT acima de cerca de
+780: são 205 resultados de 85 atletas, com IT médio de 853. No Ranking ao lado, as equipes que não têm nenhum
+desses resultados esmaecem: UNIFEI, AXIS, MAUÁ e USCS, todas do TUSCA. A seleção mostra de uma vez quais equipes
+têm nadadores de ponta, o que o ranking sozinho, baseado no total de pontos, não mostra.
+
+\begin{figure}[t]
+\centering
+\anotada{r2-brush-swarm-bump.png}{\destaque{0.39}{0.30}{0.495}{0.845}{1}\destaque{0.545}{0.905}{0.60}{0.94}{2}\destaque{0.775}{0.825}{0.94}{0.94}{3}\destaque{0.836}{0.075}{0.99}{0.115}{4}}
+\caption{\textit{Linking + brushing}. \marca{1} O pincel seleciona no Enxame os resultados com IT acima de cerca
+de 780. No Ranking, as equipes sem nenhum desses resultados esmaecem: \marca{2} UNIFEI e \marca{3} MAUÁ, USCS e
+AXIS. \marca{4} O painel resume a seleção: 205 resultados, 85 atletas, IT médio de 853.}
+\label{fig:brush}
+\end{figure}
+
+\titulinho{Consulta dinâmica.} Na \figref{fig:pc}, uma faixa no eixo do 50 m borboleta (IT entre cerca de 600 e
+920) deixa 67 atletas. No mapa de Perfis, eles se concentram no grupo Elite $\cdot$ Borboleta e aparecem
+espalhados pelo grupo de fundo: quem é forte no 50 m borboleta costuma ser forte também nas outras provas curtas,
+o que as linhas altas cruzando os eixos de 50 m confirmam.
+
+\begin{figure}[t]
+\centering
+\anotada{r2-pc-pca.png}{\destaque{0.703}{0.315}{0.732}{0.55}{1}\destaque{0.08}{0.66}{0.40}{0.95}{2}\destaque{0.012}{0.245}{0.19}{0.272}{3}\destaque{0.836}{0.075}{0.99}{0.115}{4}}
+\caption{Consulta dinâmica. \marca{1} A faixa no eixo do 50 m borboleta filtra os atletas nas Coordenadas, e
+\marca{2} o mapa de Perfis destaca os mesmos atletas, a maioria no grupo Elite $\cdot$ Borboleta. \marca{3} A
+variância explicada pelas duas componentes fica no canto do mapa. \marca{4} Resumo: 327 resultados de 67 atletas.}
+\label{fig:pc}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}{.495\linewidth}\anotada{r2-laco-pca-pc.png}{\destaque{0.448}{0.172}{0.478}{0.197}{1}\destaque{0.17}{0.46}{0.30}{0.70}{2}\destaque{0.52}{0.50}{0.975}{0.84}{3}}\caption{\marca{1} O laço seleciona \marca{2} 100 atletas do grupo intermediário, e \marca{3} as Coordenadas mostram que quase todos ficam abaixo de 600 pontos.}\end{subfigure}\hfill
+\begin{subfigure}{.495\linewidth}\anotada{r2-zoom-pca.png}{\destaque{0.394}{0.167}{0.447}{0.192}{1}\destaque{0.41}{0.63}{0.495}{0.69}{2}\destaque{0.868}{0.245}{0.995}{0.425}{3}}\caption{\marca{1} No modo zoom, \marca{2} cada atleta aparece com o nome e um glifo dos seus estilos. \marca{3} A Concentração ao lado mantém o Gini de cada equipe na legenda.}\end{subfigure}
+\caption{Laço e zoom semântico no mapa de Perfis.}
+\label{fig:laco}
+\end{figure}
+
+\titulinho{Calculadora.} Dado um tempo, a calculadora sorteia 2.500 vezes a final de cada edição escolhida. O
+tempo do visitante e os dos finalistas reais recebem uma variação aleatória proporcional à variação típica de um
+nadador entre edições (\secref{sec:prep}), e cada sorteio dá uma colocação e os pontos correspondentes. O modo
+``todos juntos'' sorteia os adversários do conjunto das edições, como um \textit{bootstrap}. As probabilidades
+viram as curvas de chance por tempo, o histograma de colocações e a posição do visitante em cada final real
+(\figref{fig:calc}).
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}{.495\linewidth}\anotada{r2-calc.png}{\destaque{0.005}{0.33}{0.175}{0.375}{1}\destaque{0.19}{0.075}{0.78}{0.14}{2}\destaque{0.19}{0.16}{0.70}{0.59}{3}\destaque{0.71}{0.16}{0.985}{0.59}{4}\destaque{0.19}{0.62}{0.70}{0.85}{5}}\caption{\marca{1} O tempo (25,08 s no 50 m livre masculino do InterUSP) dá \marca{2} as chances de ouro, pódio e pontos, \marca{3} as curvas de chance por tempo, \marca{4} o histograma das colocações simuladas e \marca{5} a posição em cada final real.}\end{subfigure}\hfill
+\begin{subfigure}{.495\linewidth}\anotada{r2-arena-dock.png}{\destaque{0.01}{0.08}{0.29}{0.125}{1}\destaque{0.80}{0.08}{0.99}{0.40}{2}\destaque{0.01}{0.48}{0.99}{0.91}{3}\destaque{0.60}{0.93}{0.66}{0.98}{4}}\caption{\marca{1} Placar e tempo da prova, \marca{2} classificação ao vivo, \marca{3} gráfico de velocidade preso ao tempo da animação e \marca{4} o botão que abre os gráficos.}\end{subfigure}
+\caption{Calculadora de chances e arena 3D com os gráficos sincronizados.}
+\label{fig:calc}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Respostas às questões novas}
+\label{sec:resp}
+
+\titulinho{Q5: existem perfis de atletas?} Sim, mas a separação entre eles é fraca e depende do recorte. Com os
+dois sexos juntos (\atletasAmb{} atletas), as duas primeiras componentes explicam \pcUmAmb{} e \pcDoisAmb{} da
+variância, e o k-means separa quatro grupos (\figref{fig:perfis}). A Elite $\cdot$ Borboleta reúne atletas de
+nível alto, fortes em borboleta e abaixo da média no livre. A Elite $\cdot$ Fundo tem nível alto, especialização
+no livre, distância média longa e muitas provas: são os fundistas versáteis. O Intermediário $\cdot$ Livre é o
+grupo do livre, abaixo da média no resto, e a Base $\cdot$ Medley, o maior grupo, junta atletas de nível baixo
+que nadam poucas provas. No masculino aparecem grupos parecidos (Elite $\cdot$ Borboleta, Intermediário $\cdot$
+Costas, Base $\cdot$ Livre e Intermediário $\cdot$ Fundo, com \pcUmMasc{} e \pcDoisMasc{} da variância); no
+feminino, a elite se divide entre fundistas de costas e de livre (\pcUmFem{} e \pcDoisFem{}). Como as duas
+componentes explicam menos da metade da variância, os grupos são uma leitura útil do mapa, e não tipos fixos de
+atleta. As Combinações confirmam o padrão: as provas de 50 m são as mais nadadas em conjunto, e os fundistas
+(200 m e 400 m livre) formam um conjunto à parte.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{perfis.pdf}
+\caption{Perfis (Q5), com os dois sexos juntos. À esquerda, o centróide de cada grupo do k-means, em
+desvios-padrão da média de cada variável: azul acima da média, laranja abaixo. À direita, a variância explicada
+pelas duas componentes principais em cada recorte.}
+\label{fig:perfis}
+\end{figure}
+
+\titulinho{Q6: os pontos dependem de poucos atletas?} Em quase todas as equipes, sim (\figref{fig:lorenz}). Com
+os dois sexos e todas as edições, o Gini das sete equipes com mais pontos vai de \giniLap{} na LAP a
+\giniMedRibeiro{} na MED RIBEIRÃO, passando por CAASO (\giniCaaso), UFSCAR (\giniUfscar), LEU (\giniLeu), MED
+PINHEIROS (\giniMedPinheiros) e POLI (\giniPoli). As curvas ficam rentes ao eixo horizontal até 50\% ou 60\% dos
+atletas: na POLI, \metadePoli{} atletas somam metade dos pontos; na MED RIBEIRÃO, \metadeMedRibeiro. No feminino a
+diferença entre equipes é maior, de \giniFemUfscar{} na UFSCAR a \giniFemOdonto{} na ODONTO. Cruzando com o Ranking,
+a LAP, campeã do TUSCA 2026 vinda do meio da tabela, é a equipe mais distribuída: ganhou com muitos atletas
+pontuando, e não com poucos destaques.
+
+\begin{figure}[t]
+\centering
+\anotada{r2-chord-lorenz.png}{\destaque{0.25}{0.27}{0.44}{0.40}{1}\destaque{0.87}{0.205}{0.995}{0.385}{2}\destaque{0.70}{0.60}{0.80}{0.82}{3}}
+\par\vspace{6pt}
+\includegraphics[width=\linewidth]{concentracao.pdf}
+\caption{Concentração (Q6). Em cima, a interface: \marca{1} nas Combinações, a espessura de cada corda é o
+número de atletas que nadaram as duas provas; \marca{2} a legenda da Concentração traz o Gini de cada equipe;
+\marca{3} a curva da LAP é a mais próxima da diagonal. Embaixo, os mesmos dados: à esquerda, as curvas de Lorenz
+com a mais e a menos concentrada em destaque; à direita, o Gini por equipe nos três recortes e quantos atletas
+somam metade dos pontos da equipe.}
+\label{fig:lorenz}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Discussão, limitações e lições}
+\label{sec:disc}
+
+\titulinho{O que as seis questões mostram.} Q1 a Q4 continuam como na 1ª entrega, e as seleções coordenadas
+permitem agora cruzá-las, como no exemplo do pincel, que liga o nível dos resultados às equipes. Para Q5, há
+perfis reconhecíveis (elite de borboleta, fundistas versáteis, nadadores de livre e uma base que nada pouco), mas
+a separação é fraca e muda com o sexo e o filtro. Para Q6, os pontos são concentrados em quase todas as equipes
+(Gini acima de 0,6), e a equipe mais distribuída foi justamente a campeã mais surpreendente do período.
+
+\titulinho{Acessibilidade.} As visões novas usam a paleta de Okabe e Ito~\cite{okabeito2008}, segura para
+daltonismo, como as anteriores, e o simulador do topo da página (protanopia, deuteranopia, tritanopia e
+acromatopsia) vale para elas. Os grupos dos Perfis também se distinguem pela posição, pela envoltória e pelo
+rótulo, não só pela cor, e os estilos nas Coordenadas e nas Combinações vêm com o nome escrito.
+
+\titulinho{Limitações.} As fases da prova continuam estimadas por um modelo, não medidas. O IT é relativo à melhor
+marca destas competições. A ligação de atletas entre edições é heurística. Os perfis dependem da escolha de $k$ e
+das variáveis, e a variância explicada é baixa; o Gini de equipes pequenas é instável. A calculadora supõe que a
+variação de cada nadador é independente da dos outros e parecida entre atletas.
+
+\titulinho{Lições.} Coordenar as visões mudou a forma de usar o sistema: perguntas que exigiriam um gráfico novo,
+como ``quais equipes têm nadadores de ponta?'', passaram a ser respondidas por uma seleção. O custo foi manter um
+estado de seleção único e um redesenho barato em todas as visões. A PCA com variância explicada baixa ensinou a
+apresentar os grupos como leitura exploratória, com nome derivado do centróide, e não como classificação.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusão}
+\label{sec:conclusao}
+
+A 2ª entrega transformou a RAIA de um conjunto de visões independentes num sistema de visões coordenadas, com
+quatro visualizações e sete interações novas, e respondeu às duas questões deixadas pela 1ª entrega: existem
+perfis de atletas, ainda que pouco separados, e em quase todas as equipes poucos atletas fazem a maior parte dos
+pontos. O sistema está no ar, e o código, os dados, este relatório e o vídeo estão no repositório, nas versões
+\texttt{v1.0.0} (1ª entrega) e \texttt{v2.0.0} (2ª entrega).
+
+\bibliography{referencias}
+
+\end{document}

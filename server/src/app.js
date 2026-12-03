@@ -169,14 +169,14 @@ export async function construirApp(opcoes = {}) {
 
   await app.register(fastifyStatic, {
     root: path.resolve(cfg.web), index: false, wildcard: true, cacheControl: false,
-      setHeaders(res, arquivo) {
+    setHeaders(res, arquivo) {
       const imutavel = arquivo.includes(`${path.sep}vendor${path.sep}`);
       res.setHeader('Cache-Control', imutavel ? 'public, max-age=604800' : 'public, max-age=300');
     }
   });
-  const release = Number(process.env.RAIA_RELEASE) === 2 ? 2 : 1;
+  const release = Number(process.env.RAIA_RELEASE) === 1 ? 1 : 2;
   app.get('/config.js', (req, reply) => reply.type('application/javascript; charset=utf-8').header('Cache-Control', 'no-cache').send(`window.RAIA_RELEASE = ${release};\n`));
- app.get('/', (req, reply) => reply.sendFile('RAIA.dc.html'));
+  app.get('/', (req, reply) => reply.sendFile('RAIA.dc.html'));
 
   return app;
 }

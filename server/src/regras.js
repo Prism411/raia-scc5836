@@ -57,7 +57,7 @@ export function carregarLimites(arquivoDados) {
     const ev = d.events[r.e];
     if (!ev || !(r.tm > 0) || (r.st && r.st !== 'OK')) continue;
     const k = ev.cd + '|' + ev.s;
-   if (!(k in melhor) || r.tm < melhor[k]) melhor[k] = r.tm;
+    if (!(k in melhor) || r.tm < melhor[k]) melhor[k] = r.tm;
   }
   const min = {};
   for (const [k, v] of Object.entries(melhor)) min[k] = Math.floor(v * 0.9 * 100) / 100;

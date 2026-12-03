@@ -93,7 +93,7 @@ function buildLeg({ dist, strokeFn, poolLen, S, T, q, start, rt: rtOv, dClass, i
     let f = pace(dl, dist, a) * (im ? IM_SPEED[s.stroke] : 1) * (1 + (ov.tilt || 0) * (0.5 - dl / dist)) * (1 + (ov.kick || 0) * (ss((dl / dist - (ov.kickAt ?? 0.75)) / 0.18) - 0.5)) * (1 + (ov.wave || 0) * Math.sin(6.2832 * (dl / dist) * (ov.waveN || 1) + (ov.waveP || 0)));
     if (rem < 1.5) f *= s.last ? 1 - 0.03 * (1 - rem / 1.5) : 1 - (s.flipOut ? 0.06 : 0.1) * (1 - rem / 1.5);
     val[i] = f; I += H / f;
-   }
+  }
   if (ov.uwS && uwS0 > 0) { const fc = uwS0 / ov.uwS; for (let i = 0; i < n; i++) if (zone[i] === 1 && sg[i] === 0) val[i] *= fc; uwT += ov.uwS - uwS0; }
   let remT = T - rt - (nf ? tf : 0) - uwT - wallT; if (remT < 0.25 * T) remT = 0.25 * T;
   const vs = I / remT;
@@ -109,7 +109,7 @@ function buildLeg({ dist, strokeFn, poolLen, S, T, q, start, rt: rtOv, dClass, i
   const touch = dl => { const i = Math.round(dl / H); return i <= 0 ? rt : te[Math.min(n, i) - 1]; };
   const dAt = t => {
     if (t <= rt) return 0; if (t >= te[n - 1]) return dist;
-   let lo = 0, hi = n - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (te[m] < t) lo = m + 1; else hi = m; }
+    let lo = 0, hi = n - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (te[m] < t) lo = m + 1; else hi = m; }
     const prev = lo ? te[lo - 1] : rt; const ts = prev + wa[lo]; if (t <= ts) return lo * H;
     return (lo + (t - ts) / ((te[lo] - ts) || 1e-6)) * H;
   };
@@ -147,7 +147,7 @@ export function racePlan({ code, sex = 'M', T, poolLen = 50, stroke, dist: distI
       const st = order ? order[i] : 'L'; let Tl = w[i] * T / ws;
       if (ov && ov.split) { const wr = w.slice(1).reduce((x, y) => x + y, 0); Tl = i === 0 ? ov.split : w[i] * (T - ov.split) / wr; }
       const lov = ov ? { ...(ov.legs ? ov.legs[i] : {}), rt: i === 0 ? ov.rt : ov.tk, boS: ov.boS, boT: ov.boT, strokes: ov.strokes ? ov.strokes / 4 : undefined } : {};
-        const L = buildLeg({ dist: 50, strokeFn: () => st, poolLen, S, T: Tl, q: clamp(tp / Tl, 0.4, 1.1), start: i === 0 ? (st === 'C' ? 'water' : 'block') : 'takeover', rt: i === 0 && reaction != null ? reaction : undefined, dClass: 50, proLeg: pro ? pro.legs[i] : null, ov: lov });
+      const L = buildLeg({ dist: 50, strokeFn: () => st, poolLen, S, T: Tl, q: clamp(tp / Tl, 0.4, 1.1), start: i === 0 ? (st === 'C' ? 'water' : 'block') : 'takeover', rt: i === 0 && reaction != null ? reaction : undefined, dClass: 50, proLeg: pro ? pro.legs[i] : null, ov: lov });
       L.i = i; L.d0 = i * 50; L.d1 = L.d0 + 50; L.t0 = t0; L.t1 = t0 + Tl; L.stroke0 = st; t0 += Tl; legs.push(L);
     });
   } else {
@@ -211,7 +211,7 @@ export function summary(p) {
 export const METRICS = [
   { k: 'boStart', label: 'Breakout saída', unit: 'm', fmt: v => v.toFixed(1).replace('.', ',') },
   { k: 'boTurn', label: 'Breakout virada', unit: 'm', fmt: v => v.toFixed(1).replace('.', ',') },
-    { k: 'uw', label: 'Tempo submerso', unit: 's', fmt: v => v.toFixed(2).replace('.', ',') },
+  { k: 'uw', label: 'Tempo submerso', unit: 's', fmt: v => v.toFixed(2).replace('.', ',') },
   { k: 'swim', label: 'Tempo nadando', unit: 's', fmt: v => v.toFixed(1).replace('.', ',') },
   { k: 'strokes', label: 'Braçadas', unit: '', fmt: v => Math.round(v) },
   { k: 'SR', label: 'Frequência', unit: 'cic/min', fmt: v => v.toFixed(0) },

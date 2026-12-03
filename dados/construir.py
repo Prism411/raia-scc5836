@@ -32,8 +32,8 @@ TEAM_ALIASES = {
     **{t: t for t in ['POLI', 'CAASO', 'SANFRAN', 'ESALQ', 'ODONTO', 'LEU', 'LAP', 'LAURP', 'AXIS', 'USCS', 'UNIFEI']},
 }
 _ALT = '|'.join(re.escape(t).replace(r'\ ', r'\s*') for t in sorted(TEAM_ALIASES, key=len, reverse=True))
-TEAM_FIM = re.compile(r'(?:^|\s)(?:EQUIPE\s+([AB])\s+)?(' + _ALT + r')(?:\s*([AB]))?\s*(?:\(\s*(O|E)[A-Z]*\s*\))?\s*$')
 
+TEAM_FIM = re.compile(r'(?:^|\s)(?:EQUIPE\s+([AB])\s+)?(' + _ALT + r')(?:\s*([AB]))?\s*(?:\(\s*(O|E)[A-Z]*\s*\))?\s*$')
 
 def norm_team(t):
     t = re.sub(r'\(\s*[OE][A-Z]*\s*\)', '', sem_acento(t).upper())
@@ -42,17 +42,14 @@ def norm_team(t):
     t = re.sub(r'^EQUIPE [AB] ', '', t)
     return TEAM_ALIASES.get(t, t)
 
-
 PARTICULAS = {'de', 'da', 'do', 'das', 'dos', 'e'}
-HOMOGLIFOS = str.maketrans('аеорсухАВЕКМНОРСТХ', 'aeopcyxABEKMHOPCTX')
 
+HOMOGLIFOS = str.maketrans('аеорсухАВЕКМНОРСТХ', 'aeopcyxABEKMHOPCTX')
 
 def sem_acento(s):
     return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
 
-
 MOJIBAKE = {'√': 'Ã', '√£': 'ã', 'Õ': 'Õ', '‚': 'é', 'á': 'á'}
-
 
 def corrigir_codificacao(s):
     if not any(ch in s for ch in '√‚'):
@@ -64,13 +61,10 @@ def corrigir_codificacao(s):
             s = s.replace(a, b)
         return s
 
-
 CPF = re.compile(r'(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)')
-
 
 def remover_cpf(s):
     return CPF.sub(' ', s)
-
 
 def parse_tempo(s):
     s = s.strip().replace(',', '.')
@@ -80,13 +74,11 @@ def parse_tempo(s):
     mi, se, cs = int(m.group(1) or 0), int(m.group(2)), int(m.group(3))
     return round(mi * 60 + se + cs / 100, 2)
 
-
 def titulo(nome):
     out = []
     for i, w in enumerate(nome.lower().split()):
         out.append(w if (i and w in PARTICULAS) else w[:1].upper() + w[1:])
     return ' '.join(out)
-
 
 def limpar_nome(n):
     cat = None
@@ -97,7 +89,6 @@ def limpar_nome(n):
         cat = 'O' if m.group(1).upper().startswith('O') else 'E'
         n = n[:m.start()]
     return re.sub(r'\s+', ' ', n).strip(), cat
-
 
 def ler_csv(caminho):
     eventos = []
@@ -140,14 +131,11 @@ def ler_csv(caminho):
             ev['res'].append(r)
     return eventos
 
-
 def pdf_texto(caminho):
     out = subprocess.run(['pdftotext', '-layout', str(caminho), '-'], capture_output=True, check=True)
     return corrigir_codificacao(remover_cpf(out.stdout.decode('utf-8', 'replace')))
 
-
 LINHA = re.compile(r'^\s*(?:(\d+)\s*[º°])?\s*(.+?)\s*(?<![\d.])(\d{1,2}\.\d{2}\.\d{2}|\d{1,2}\.\d{2}|DSQ|DNF|NC)(?:\s+(\d+))?\s*$')
-
 
 def ler_pdf(caminho, comp, ano):
     txt = pdf_texto(caminho)
@@ -193,16 +181,17 @@ def ler_pdf(caminho, comp, ano):
         else:
             r['nome'] = nome
         ev['res'].append(r)
+
     ordem = sorted((r for r in ev['res'] if r['tm'] is not None), key=lambda r: r['tm'])
     for i, r in enumerate(ordem, 1):
         r['p'] = i
     ev['res'] = ordem + [r for r in ev['res'] if r['tm'] is None]
+
     ultimo = max((i for i, r in enumerate(ev['res']) if r['pt'] > 0), default=-1)
     for i, r in enumerate(ev['res']):
         if 'k' not in r and r['tm'] is not None and i < ultimo:
             r['k'] = 'E'
     return ev
-
 
 def ler_geral(caminho):
     tot, sexo = {}, None
@@ -217,10 +206,8 @@ def ler_geral(caminho):
                 tot[(sexo, TEAM_ALIASES[re.sub(r'\s+', ' ', mt.group(2))])] = int(m.group(2))
     return tot
 
-
 def tokens(nome):
     return [w for w in sem_acento(nome).upper().replace("'", '').split() if w.lower() not in PARTICULAS]
-
 
 def edicao(a, b):
     ant = list(range(len(b) + 1))
@@ -231,7 +218,6 @@ def edicao(a, b):
         ant = atual
     return ant[-1]
 
-
 def mesmo_atleta(t1, team1, t2, team2):
     if not t1 or not t2 or t1[0] != t2[0]:
         return False
@@ -240,7 +226,6 @@ def mesmo_atleta(t1, team1, t2, team2):
     if team1 == team2:
         return contido or edicao(t1[-1], t2[-1]) <= 1 and (len(t1) == 2 or len(t2) == 2 or len(s1 & s2) >= 2)
     return contido and min(len(s1), len(s2)) >= 3
-
 
 def ligar_atletas(eventos):
     atletas = []
@@ -263,10 +248,8 @@ def ligar_atletas(eventos):
     return [{'id': a['id'], 'n': titulo(a['nome']), 's': a['s'], 't': a['t'],
              'c': sorted(a['c'], key=['InterUSP', 'TUSCA'].index), 'y': sorted(a['y'])} for a in atletas]
 
-
 def codigo(ev):
     return f"4x50{ev['k']}" if ev['r'] else f"{ev['d']}{ev['k']}"
-
 
 def main():
     ap = argparse.ArgumentParser()
@@ -327,7 +310,6 @@ def main():
     a.saida.write_text(texto)
     print(f'{len(events)} provas, {len(results)} resultados, {len(atletas)} atletas; '
           f'totais por equipe conferem em {match}/{total} -> {a.saida}')
-
 
 if __name__ == '__main__':
     main()

@@ -11,7 +11,7 @@ export function createObservatory(els, db, hooks = {}) {
   };
   let R = [], RI = [], athIds = new Set(), byAth = new Map();
   const views = {};
-    const colorOf = r => {
+  const colorOf = r => {
     const mode = S.colorBy === 'auto' ? (S.F.comps.length === 1 ? 'team' : 'comp') : S.colorBy;
     if (mode === 'team') return teamColor(r.team, r.comp);
     if (mode === 'stroke') return evColor(r.code);
@@ -31,7 +31,7 @@ export function createObservatory(els, db, hooks = {}) {
   }
   function summarize(sel) {
     const rs = [...sel].map(i => db.results[i]); const ath = new Set(rs.map(r => r.ath).filter(a => a >= 0));
-     return { n: rs.length, athletes: ath.size, teams: new Set(rs.map(r => r.team)).size, itMed: median(rs.map(r => r.it)), src: S.selSrc };
+    return { n: rs.length, athletes: ath.size, teams: new Set(rs.map(r => r.team)).size, itMed: median(rs.map(r => r.it)), src: S.selSrc };
   }
   const hoverMatch = r => { const h = S.hover; if (!h) return null; if (h.type === 'team') return r.team === h.team; if (h.type === 'athlete') return r.ath === h.id; if (h.type === 'event') return r.code === h.code; return null; };
   function setHover(h) { S.hover = h; restyle(); }
@@ -74,7 +74,7 @@ export function createObservatory(els, db, hooks = {}) {
           const [[x0, y0], [x1, y1]] = ev.selection; const ids = new Set(nodes.filter(d => d.x >= x0 && d.x <= x1 && d.y >= y0 && d.y <= y1).map(d => d.r.id));
           if (ev.type === 'brush') { S.sel = ids.size ? ids : null; S.selSrc = 'swarm'; cancelAnimationFrame(this._raf); this._raf = requestAnimationFrame(restyle); } else setSel(ids, 'swarm');
         });
-      const R2 = Number(window.RAIA_RELEASE || 1) >= 2;
+      const R2 = Number(window.RAIA_RELEASE || 2) >= 2;
       const bg = svg.insert('g', ':first-child').attr('class', 'brush'); if (R2) bg.call(brush);
       bg.selectAll('.selection').attr('fill', 'rgba(47,224,240,.12)').attr('stroke', '#2FE0F0');
       this.brushG = R2 ? bg : null; this.brush = brush;
@@ -113,7 +113,7 @@ export function createObservatory(els, db, hooks = {}) {
       const x = d3.scaleLinear([Math.max(0, Math.floor(d3.min(RI, r => r.it) / 50) * 50), 1000], [m.l, W - m.r]);
       const yb = d3.scaleBand(rows.map(r => r.key), [m.t, H - m.b]).paddingInner(0);
       const xs = d3.range(x.domain()[0], 1001, 8);
-       rows.forEach(r => { r.dens = kde(r.rs.map(q => q.it), xs, 40); r.med = median(r.rs.map(q => q.it)); });
+      rows.forEach(r => { r.dens = kde(r.rs.map(q => q.it), xs, 40); r.med = median(r.rs.map(q => q.it)); });
       const ymax = d3.max(rows, r => d3.max(r.dens, d => d[1]));
       const hh = Math.min(70, yb.bandwidth() * 2.1);
       const yy = d3.scaleLinear([0, ymax], [0, hh]);
@@ -130,12 +130,12 @@ export function createObservatory(els, db, hooks = {}) {
       this.rugs = rowG.append('g');
       this.rows = rows; this.x = x; this.yy = yy; this.xs = xs; this.area = area;
       const meds = rows.map(r => [x(r.med), yb(r.key) + yb.bandwidth()]);
-     svg.append('path').attr('d', d3.line().curve(d3.curveMonotoneY)(meds)).attr('fill', 'none').attr('stroke', 'rgba(234,246,255,.35)').attr('stroke-width', 1);
+      svg.append('path').attr('d', d3.line().curve(d3.curveMonotoneY)(meds)).attr('fill', 'none').attr('stroke', 'rgba(234,246,255,.35)').attr('stroke-width', 1);
       svg.append('text').attr('x', m.l).attr('y', 12).attr('fill', MUTE).style('font', `500 10px ${MONO}`).text('densidade do IT por edição · tracejado = mediana');
       this.restyle();
     },
     restyle() {
-     if (!this.rows) return; const sel = S.sel; const h = S.hover;
+      if (!this.rows) return; const sel = S.sel; const h = S.hover;
       const line = d3.line().x(d => this.x(d[0])).y(d => -this.yy(d[1])).curve(d3.curveBasis);
       this.selPaths.attr('d', r => { const rs = sel ? r.rs.filter(q => sel.has(q.id)) : (h ? r.rs.filter(q => hoverMatch(q)) : []); if (rs.length < 2) return null; const dens = kde(rs.map(q => q.it), this.xs, 40).map(d => [d[0], d[1] * rs.length / r.rs.length]); return line(dens); });
       this.rugs.each((r, i, nodes) => { const rs = sel ? r.rs.filter(q => sel.has(q.id)) : (h ? r.rs.filter(q => hoverMatch(q)) : []); d3.select(nodes[i]).selectAll('line').data(rs.slice(0, 400)).join('line').attr('x1', q => this.x(q.it)).attr('x2', q => this.x(q.it)).attr('y1', 0).attr('y2', 5).attr('stroke', h && h.type === 'athlete' ? YOU : '#ffffff').attr('stroke-width', 1); });
@@ -204,9 +204,9 @@ export function createObservatory(els, db, hooks = {}) {
       const m = { l: 112, r: 12, t: 56, b: 10 };
       const x = d3.scaleBand(cols, [m.l, W - m.r]).padding(0.06); const y = d3.scaleBand(teams, [m.t, Math.min(H - m.b, m.t + teams.length * 30)]).padding(0.08);
       const color = d3.scaleSequential(d3.interpolateViridis).domain([0, d3.max(teams, t => d3.max(cols, c => share(t, c))) || 1]);
-     const cells = teams.flatMap(t => cols.map(c => ({ t, c, v: val(t, c), s: share(t, c) })));
+      const cells = teams.flatMap(t => cols.map(c => ({ t, c, v: val(t, c), s: share(t, c) })));
       this.cells = svg.append('g').selectAll('rect').data(cells).join('rect').attr('x', d => x(d.c)).attr('y', d => y(d.t)).attr('width', x.bandwidth()).attr('height', y.bandwidth())
-       .attr('fill', d => d.v ? color(d.s) : 'rgba(141,179,207,.06)').style('cursor', 'pointer')
+        .attr('fill', d => d.v ? color(d.s) : 'rgba(141,179,207,.06)').style('cursor', 'pointer')
         .on('pointerenter', (ev, d) => setHover({ type: 'team', team: d.t })).on('pointerleave', () => { setHover(null); hideTip(); })
         .on('pointermove', (ev, d) => showTip(`<b>${esc(d.t)}</b> em ${EVENTS[d.c].label}<br>${d.v} pts · ${(d.s * 100).toFixed(0)}% dos pontos da prova<br><span style="color:#8db3cf">clique para selecionar esses resultados</span>`, ev))
         .on('click', (ev, d) => setSel(new Set(R.filter(r => r.team === d.t && r.code === d.c).map(r => r.id)), 'matrix'));
@@ -229,7 +229,7 @@ export function createObservatory(els, db, hooks = {}) {
       const codes = IND_EVENTS.filter(c => S.F.events.includes(c) && RI.some(r => r.code === c));
       const ath = [...byAth].map(([id, rs]) => { const best = {}; for (const r of rs) if (!best[r.code] || r.it > best[r.code].it) best[r.code] = r; return { id, a: db.athletes[id], best, n: Object.keys(best).length, rs }; }).filter(d => d.n >= 2);
       if (codes.length < 2 || !ath.length) return empty(svg, W, H, 'Selecione 2+ provas individuais — atletas com 2+ provas aparecem aqui');
-      const m = { l: 30, r: 30, t: 30, b: 28 };
+      const m = { l: 40, r: 44, t: 30, b: 28 };
       const x = d3.scalePoint(codes, [m.l, W - m.r]); const lo = Math.max(0, Math.floor(d3.min(RI, r => r.it) / 50) * 50);
       const naY = H - m.b; const y = d3.scaleLinear([lo, 1000], [naY - 26, m.t]);
       this.x = x; this.y = y; this.codes = codes; this.ath = ath;
@@ -240,7 +240,7 @@ export function createObservatory(els, db, hooks = {}) {
         .on('pointermove', (ev, d) => showTip(`<b>${esc(d.a.name)}</b> · ${esc(d.a.team)}<br>${codes.filter(c => d.best[c]).map(c => `${EVENTS[c].short}: ${fmtTime(d.best[c].time)} (IT ${Math.round(d.best[c].it)})`).join('<br>')}`, ev))
         .on('click', (ev, d) => hooks.onAthlete && hooks.onAthlete(d.id));
       const axes = svg.append('g').selectAll('g').data(codes).join('g').attr('transform', c => `translate(${x(c)},0)`);
-      axes.append('g').each(function () { d3.select(this).call(d3.axisLeft(y).ticks(5).tickSize(3)).call(styleAxis); });
+      axes.append('g').each(function () { d3.select(this).call(d3.axisLeft(y).ticks(5).tickSize(3).tickFormat(d3.format('d'))).call(styleAxis); });
       axes.append('text').attr('y', m.t - 12).attr('text-anchor', 'middle').attr('fill', c => evColor(c)).style('font', `700 11px ${SANS}`).text(c => EVENTS[c].short);
       const self = this;
       axes.each(function (c) {
@@ -255,7 +255,7 @@ export function createObservatory(els, db, hooks = {}) {
         d3.select(this).append('g').call(b).selectAll('.selection').attr('fill', 'rgba(255,210,63,.18)').attr('stroke', YOU);
       });
       this.restyle();
-     },
+    },
     restyle() {
       if (!this.lines) return; const h = S.hover; const sa = selAth();
       this.lines.attr('opacity', d => { if (h && h.type === 'athlete') return d.id === h.id ? 1 : 0.06; if (h && h.type === 'team') return d.a.team === h.team ? 0.9 : 0.06; if (h && h.type === 'event') return d.best[h.code] ? 0.8 : 0.06; if (sa) return sa.has(d.id) ? 0.95 : 0.05; return 0.32; })
@@ -279,17 +279,20 @@ export function createObservatory(els, db, hooks = {}) {
         const lvl = zc[0] > 0.55 ? 'Elite' : zc[0] < -0.45 ? 'Base' : 'Intermediário';
         const strokes = ['Livre', 'Costas', 'Peito', 'Borboleta', 'Medley']; let bj = 1; for (let j = 2; j <= 5; j++) if (zc[j] > zc[bj]) bj = j;
         const tag = zc[6] > 0.7 ? 'Fundo' : (zc[7] > 0.8 ? 'Versáteis' : strokes[bj - 1]);
-        return `${lvl} · ${tag}`;
-      });
+        return { lvl, tag, st: strokes[bj - 1] };
+      }).map((n, k, all) => {
+        const dup = all.filter(o => o.lvl === n.lvl && o.tag === n.tag).length > 1;
+        return `${n.lvl} · ${dup && n.tag !== n.st ? n.tag + ' · ' + n.st : n.tag}`;
+      }).map((t, k, all) => all.indexOf(t) === k ? t : `${t} (${all.slice(0, k + 1).filter(o => o === t).length})`);
       const clCol = d3.scaleOrdinal(d3.range(K), ['#56B4E9', '#E69F00', '#009E73', '#CC79A7', '#D55E00', '#B9A6F5', '#C29A4A']);
-     const m = 22; const ex = d3.extent(pts, d => d.p[0]), ey = d3.extent(pts, d => d.p[1]);
+      const m = 22; const ex = d3.extent(pts, d => d.p[0]), ey = d3.extent(pts, d => d.p[1]);
       const x = d3.scaleLinear(ex, [m + 10, W - m]).nice(); const y = d3.scaleLinear(ey, [H - m - 16, m + 18]).nice();
       const root = svg.append('g'); const gz = root.append('g');
       const hullG = gz.append('g'), arrowG = gz.append('g'), dotG = gz.append('g'), glyphG = gz.append('g'); const labelG = svg.append('g').style('pointer-events', 'none');
       svg.append('text').attr('x', 10).attr('y', 14).attr('fill', MUTE).style('font', `500 10px ${MONO}`).text(`PC1 ${(P.explained[0] * 100).toFixed(0)}% · PC2 ${(P.explained[1] * 100).toFixed(0)}% da variância · k-means k=${K}`);
       this.pts = pts; this.clCol = clCol; this.names = names; this.x = x; this.y = y;
       const hulls = d3.range(K).map(k => { const ps = pts.filter(d => d.cl === k).map(d => [x(d.p[0]), y(d.p[1])]); return { k, hull: ps.length >= 3 ? d3.polygonHull(ps) : null, c: [d3.mean(ps, p => p[0]), d3.mean(ps, p => p[1])] }; }).filter(h => isFinite(h.c[0]));
-       hullG.selectAll('path').data(hulls.filter(h => h.hull)).join('path').attr('d', h => 'M' + h.hull.join('L') + 'Z').attr('fill', h => clCol(h.k)).attr('fill-opacity', 0.07).attr('stroke', h => clCol(h.k)).attr('stroke-opacity', 0.5).attr('stroke-dasharray', '4 3');
+      hullG.selectAll('path').data(hulls.filter(h => h.hull)).join('path').attr('d', h => 'M' + h.hull.join('L') + 'Z').attr('fill', h => clCol(h.k)).attr('fill-opacity', 0.07).attr('stroke', h => clCol(h.k)).attr('stroke-opacity', 0.5).attr('stroke-dasharray', '4 3');
       const sx = 0.42 * Math.min(W, H); const ox = x(0), oy = y(0);
       const arrows = FEATURE_NAMES.map((n, j) => ({ n, dx: P.vecs[0][j], dy: P.vecs[1][j] })).filter(a => Math.hypot(a.dx, a.dy) > 0.2);
       arrowG.selectAll('line').data(arrows).join('line').attr('x1', ox).attr('y1', oy).attr('x2', a => ox + a.dx * sx).attr('y2', a => oy - a.dy * sx).attr('stroke', 'rgba(234,246,255,.35)').attr('stroke-width', 1).attr('marker-end', 'url(#arrowhead)');
@@ -347,7 +350,7 @@ export function createObservatory(els, db, hooks = {}) {
       const ed = d3.group(RI, r => r.ath + '|' + r.comp + '|' + r.year);
       for (const [k, rs] of ed) { const cs = [...new Set(rs.map(r => r.code))]; for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) { const a = idx.get(cs[i]), b = idx.get(cs[j]); M[a][b]++; M[b][a]++; const key = [cs[i], cs[j]].sort().join('|'); (pairs.get(key) || pairs.set(key, new Set()).get(key)).add(rs[0].ath); } }
       if (!d3.sum(M.flat())) return empty(svg, W, H, 'Nenhum atleta combinou provas nesta seleção');
-      const r0 = Math.min(W, H) / 2 - 46; const g = svg.append('g').attr('transform', `translate(${W / 2},${H / 2 + 4})`);
+      const r0 = Math.min(W, H) / 2 - 72; const g = svg.append('g').attr('transform', `translate(${W / 2},${H / 2 + 4})`);
       const chords = d3.chord().padAngle(0.05).sortSubgroups(d3.descending)(M);
       const arc = d3.arc().innerRadius(r0).outerRadius(r0 + 12); const rib = d3.ribbon().radius(r0 - 2);
       this.groups = g.append('g').selectAll('path').data(chords.groups).join('path').attr('d', arc).attr('fill', d => evColor(codes[d.index])).style('cursor', 'pointer')
@@ -376,7 +379,7 @@ export function createObservatory(els, db, hooks = {}) {
       const RR = RI.filter(r => !r.demo); const byTeam = d3.group(RR, r => r.team);
       const teams = [...byTeam].map(([t, rs]) => { const pa = d3.rollup(rs, v => d3.sum(v, r => r.pts), r => r.ath); const vals = [...pa.values()]; return { t, tot: d3.sum(vals), n: vals.length, g: gini(vals), L: lorenz(vals), comp: rs[0].comp }; }).filter(d => d.tot > 0 && d.n >= 3).sort((a, b) => b.tot - a.tot).slice(0, 7);
       if (!teams.length) return empty(svg, W, H);
-      const legW = Math.min(170, W * 0.38); const m = { l: 36, r: legW + 12, t: 12, b: 30 }; const side = Math.min(W - m.l - m.r, H - m.t - m.b);
+      const legW = Math.min(170, W * 0.38); const m = { l: 36, r: legW + 30, t: 12, b: 30 }; const side = Math.min(W - m.l - m.r, H - m.t - m.b);
       const x = d3.scaleLinear([0, 1], [m.l, m.l + side]); const y = d3.scaleLinear([0, 1], [m.t + side, m.t]);
       svg.append('g').attr('transform', `translate(0,${m.t + side})`).call(d3.axisBottom(x).ticks(4).tickFormat(d => d * 100 + '%')).call(styleAxis);
       svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d => d * 100 + '%')).call(styleAxis);
@@ -385,10 +388,10 @@ export function createObservatory(els, db, hooks = {}) {
       const line = d3.line().x(d => x(d[0])).y(d => y(d[1])).curve(d3.curveStepAfter);
       this.items = teams.map(T => {
         const col = teamColor(T.t, T.comp);
-          const p = svg.append('path').attr('d', line(T.L)).attr('fill', 'none').attr('stroke', col).attr('stroke-width', 2);
+        const p = svg.append('path').attr('d', line(T.L)).attr('fill', 'none').attr('stroke', col).attr('stroke-width', 2);
         return { T, p, col };
       });
-      const leg = svg.append('g').attr('transform', `translate(${W - legW},${m.t + 4})`);
+      const leg = svg.append('g').attr('transform', `translate(${W - legW - 14},${m.t + 4})`);
       leg.append('text').attr('fill', MUTE).style('font', `500 9.5px ${MONO}`).text('equipe · Gini');
       this.items.forEach((it, i) => {
         const r = leg.append('g').attr('transform', `translate(0,${16 + i * 20})`).style('cursor', 'pointer').on('pointerenter', () => setHover({ type: 'team', team: it.T.t })).on('pointerleave', () => setHover(null)).on('click', () => hooks.onToggleTeam && hooks.onToggleTeam(it.T.t));
@@ -416,7 +419,7 @@ export function createObservatory(els, db, hooks = {}) {
 
 export function drawAthlete(els, db, id, you) {
   const a = db.athletes[id]; if (!a) return;
- const el = els.timeline; d3.select(el).selectAll('*').remove();
+  const el = els.timeline; d3.select(el).selectAll('*').remove();
   const W = Math.max(260, el.clientWidth), H = 200; const m = { l: 40, r: 16, t: 14, b: 26 };
   const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).style('display', 'block');
   const rs = a.ind.filter(r => !r.relay);

@@ -46,6 +46,7 @@
 
 
 \definecolor{destaque}{HTML}{FFD23F}
+% figura emoldurada com destaques numerados; coordenadas de 0 a 1 a partir do canto superior esquerdo
 \newcommand{\anotada}[3][\linewidth]{{\setlength{\fboxsep}{2pt}\setlength{\fboxrule}{0.7pt}%
   \fcolorbox{raia!40}{white}{\begin{tikzpicture}
     \node[inner sep=0, anchor=south west] (img) {\includegraphics[width=\dimexpr#1-5.4pt\relax]{#2}};
@@ -158,6 +159,7 @@ planilha, e o InterUSP 2026 e o TUSCA 2023--2026 vêm em PDF (108 arquivos). O s
   seta/.style={->, draw=raia!70, line width=0.9pt},
   painel/.style={rounded corners=4pt, draw=raia!25, fill=raia!3, line width=0.6pt}
 ]
+% ---------- ícones ----------
 \tikzset{
   pics/doc/.style={code={
     \draw[raia, line width=0.6pt, fill=white] (-0.17,-0.22) -- (-0.17,0.22) -- (0.08,0.22) -- (0.17,0.13) -- (0.17,-0.22) -- cycle;
@@ -198,11 +200,13 @@ planilha, e o InterUSP 2026 e o TUSCA 2023--2026 vêm em PDF (108 arquivos). O s
     \draw[raia, line width=0.7pt] (0,-0.12) -- (0,-0.19); \draw[raia, line width=0.7pt] (-0.09,-0.19) -- (0.09,-0.19);
   }}
 }
+% ---------- fontes ----------
 \node[painel, minimum width=20mm, minimum height=34mm] (fontes) at (0,0) {};
 \node[tit, anchor=north] at (fontes.north) [yshift=-1.2mm] {Fontes};
 \pic[pic text=PDF, scale=1.6] at (-0.4,0.42) {doc=red!70!black};
 \pic[pic text=CSV, scale=1.6] at (0.4,0.42) {doc=green!45!black};
 \node[sub, anchor=north] at (0,-0.1) {108 súmulas PDF\\e a planilha do\\InterUSP 2023--25\\(EBAN Swim)};
+% ---------- etapas ----------
 \foreach \i/\icone/\t/\s in {
   1/doc/Extração/{pdftotext e\\expressões regulares},
   2/texto/Codificação/{acentos quebrados\\e letras cirílicas},
@@ -220,10 +224,12 @@ planilha, e o InterUSP 2026 e o TUSCA 2023--2026 vêm em PDF (108 arquivos). O s
 }
 \foreach \a/\b in {1/2,2/3,3/4,4/5,5/6,6/7} \draw[seta] (e\a) -- (e\b);
 \draw[seta] (fontes.east |- e1) -- (e1);
+% faixa das etapas
 \begin{scope}[on background layer]
   \node[painel, fill=raia!2, fit=(e1)(e7)(t1)(t7), inner xsep=2mm, inner ysep=7mm, yshift=-1.5mm] (faixa) {};
 \end{scope}
 \node[font=\sffamily\bfseries\tiny, text=raia!70, anchor=south west] at (faixa.north west) {dados/construir.py};
+% ---------- saída ----------
 \node[painel, minimum width=22mm, minimum height=34mm, right=5mm of faixa.east, anchor=west] (saida) {};
 \node[tit, anchor=north] at (saida.north) [yshift=-1.2mm] {Saída};
 \pic[pic text=JSON, scale=1.6] at ($(saida.center)+(-0.5,0.42)$) {doc=raia};

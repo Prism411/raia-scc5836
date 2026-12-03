@@ -4,7 +4,7 @@ export { THREE };
 export const SKINS = ['#F5D0B0', '#E5B48F', '#C98E62', '#A86B3C', '#7E4E2C', '#5A3620'];
 export const SUITS = [
   { id: 'sunga', label: 'Sunga' }, { id: 'jammer', label: 'Jammer' }, { id: 'bermuda', label: 'Bermudão' },
-   { id: 'maio', label: 'Maiô' }, { id: 'macaquinho', label: 'Macaquinho' }
+  { id: 'maio', label: 'Maiô' }, { id: 'macaquinho', label: 'Macaquinho' }
 ];
 export const PATTERNS = [
   { id: 'liso', label: 'Liso' }, { id: 'listras', label: 'Listras' }, { id: 'faixa', label: 'Faixa lateral' },
@@ -96,7 +96,7 @@ export class Swimmer {
     while (this.model.children.length) this.model.remove(this.model.children[0]);
     const F = (cfg.frame || cfg.sex) === 'F'; const bt = BT[cfg.bodyType] || BT.atletico; this._bust = null; const noCap = cfg.cap === 'sem'; const hz = cfg.hair || 'curto';
     const H = cfg.height || 1, Bw = (cfg.build || 1) * (F ? 0.92 : 1) * bt.w, Lb = bt.limb * (F ? 0.94 : 1) * (0.92 + 0.08 * (cfg.build || 1));
-     const hipW = (F ? 1.13 : 1) * (cfg.bodyType === 'gordinho' ? 1.08 : 1);
+    const hipW = (F ? 1.13 : 1) * (cfg.bodyType === 'gordinho' ? 1.08 : 1);
     const TW = Lb * (F ? 1.06 : 1) * (cfg.bodyType === 'gordinho' ? 1.1 : 1);
     this.model.scale.setScalar(H); this.model.position.y = -1.2 * H; this.H = H;
     const skin = this.mat({ color: cfg.skin, roughness: 0.55, metalness: 0.0 });
@@ -176,7 +176,7 @@ export class Swimmer {
       if (cfg.hat === 'balde') {
         M(geo('bucket', () => new THREE.CylinderGeometry(0.1, 0.125, 0.11, 28, 1, false)), hm, 0, 0.19, 0, this.hatGroup);
         M(geo('bucketbrim', () => new THREE.CylinderGeometry(0.19, 0.2, 0.012, 32)), hm, 0, 0.135, 0, this.hatGroup);
-       } else {
+      } else {
         if (cfg.hat !== 'viseira') M(geo('crown', () => new THREE.SphereGeometry(0.126, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.5)), hm, 0, 0.128, 0, this.hatGroup);
         else { const band = M(geo('vband', () => new THREE.TorusGeometry(0.118, 0.016, 8, 32)), hm, 0, 0.165, 0, this.hatGroup); band.rotation.x = Math.PI / 2; }
         M(geo('button', () => new THREE.SphereGeometry(0.014, 8, 6)), accent, 0, 0.255, 0, this.hatGroup).visible = cfg.hat !== 'viseira';
@@ -337,7 +337,7 @@ export function pose(sw, name, t = 0, phase = 0, extra = {}) {
       const elb = x => x < Math.PI ? 1.3 * Math.sin(x) : 0;
       Object.assign(o, { shLx: Math.PI - a, shRx: Math.PI - b, shLz: 0.16, shRz: -0.16, elLx: elb(a), elRx: elb(b), nx: -0.15 });
       kick(0.3, phase * 3);
-        roll = 0.45 * Math.sin(phase);
+      roll = 0.45 * Math.sin(phase);
       break;
     }
     case 'breast': {
@@ -423,7 +423,7 @@ export class AvatarViewer {
     cv.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - lx; lx = e.clientX; this.vyaw = dx * 0.01; this.yaw += dx * 0.01; });
     cv.addEventListener('pointerup', () => { down = false; cv.style.cursor = 'grab'; clearTimeout(this._ai); this._ai = setTimeout(() => { this.auto = true; }, 3500); });
     cv.addEventListener('wheel', e => { e.preventDefault(); this.zoom = Math.max(0.6, Math.min(1.5, this.zoom * (1 + e.deltaY * 0.001))); }, { passive: false });
-   this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(el); this.resize();
+    this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(el); this.resize();
     this._last = performance.now(); this.active = true; this.t = 0;
     const loop = () => { this.raf = requestAnimationFrame(loop); if (!this.active) return; const now = performance.now(); const dt = Math.min(0.05, (now - this._last) / 1000); this._last = now; this.frame(dt); };
     loop();

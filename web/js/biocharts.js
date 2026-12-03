@@ -89,7 +89,7 @@ export function breakouts(el, entries, o = {}) {
       const ln = g.append('line').attr('x1', x(P.pos(a + 1e-3).x)).attr('x2', x(P.pos(b).x)).attr('y1', yy).attr('y2', yy).attr('stroke', PHASE_C.uw).attr('stroke-width', Math.max(2, Math.min(4, rh * 0.14))).attr('stroke-linecap', 'round').attr('opacity', stack ? 1 : 0.6);
       const dot = g.append('circle').attr('cx', x(P.pos(b).x)).attr('cy', yy).attr('r', Math.max(2.4, Math.min(4.5, rh * 0.15))).attr('fill', s.k === 0 ? c : '#08385a').attr('stroke', c).attr('stroke-width', 1.6)
         .on('mousemove', ev => showTip(`<b style="color:${c}">${esc(e.name)}</b><br>${s.k === 0 ? 'saída' : 'virada ' + Math.round(s.D0) + ' m'} · breakout ${nf(s.bo, 1)} m<br>submerso ${nf(s.uwTime, 2)} s`, ev)).on('mouseleave', hideTip);
-       segLines.push({ e, ln, dot, a, b, t0: s.k === 0 ? Lg.t0 + Lg.rt + Lg.tf : s.T0 + s.wall, t1: s.TBo, P });
+      segLines.push({ e, ln, dot, a, b, t0: s.k === 0 ? Lg.t0 + Lg.rt + Lg.tf : s.T0 + s.wall, t1: s.TBo, P });
     });
     const yc = top + i * rh + rh / 2;
     markers.push({ e, P, m: svg.append('path').attr('d', d3.symbol(d3.symbolTriangle, Math.max(30, rh * 2.6))()).attr('fill', c).attr('stroke', '#041226').attr('stroke-width', 1).attr('transform', `translate(${x(0)},${yc}) rotate(90)`).style('display', 'none'), yc });
@@ -123,7 +123,7 @@ export function velocidade(el, entries, o = {}) {
   hl.plan.segs.filter(s => s.bo > 0).forEach(s => { const Lg = hl.plan.legs[s.leg]; const a = s.D0 + (s.k === 0 ? Lg.xe : 0); svg.append('rect').attr('x', x(a)).attr('y', m.t).attr('width', Math.max(1, x(s.D0 + s.bo) - x(a))).attr('height', H - m.t - m.b).attr('fill', 'rgba(47,224,240,.09)'); });
   styleAxis(svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(10, Math.floor((W - m.l - m.r) / 60))).tickFormat(v => v + ' m').tickSizeOuter(0)));
   styleAxis(svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(v => nf(v, 1)).tickSizeOuter(0)));
- svg.append('text').attr('x', m.l + 4).attr('y', m.t + 2).attr('fill', MUTE).style('font', `600 9px ${MONO}`).text('m/s');
+  svg.append('text').attr('x', m.l + 4).attr('y', m.t + 2).attr('fill', MUTE).style('font', `600 9px ${MONO}`).text('m/s');
   const line = d3.line(p => x(p[0]), p => y(Math.min(y.domain()[1], p[1]))).curve(d3.curveMonotoneX);
   const clips = []; const dots = [];
   entries.forEach((e, i) => {
@@ -135,8 +135,8 @@ export function velocidade(el, entries, o = {}) {
   const vl = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'rgba(234,246,255,.5)').style('display', 'none');
   svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
     .on('mousemove', ev => { const [px] = d3.pointer(ev); const d = x.invert(px); vl.style('display', null).attr('x1', px).attr('x2', px); const rows = entries.map(e => ({ e, v: e.plan.speedAt(Math.max(0.05, Math.min(D - 0.05, d))), z: e.plan.zoneAt(Math.max(0.05, Math.min(D - 0.05, d))).z })).sort((a, b) => b.v - a.v).slice(0, 8); showTip(`<b>${nf(d, 1)} m</b><br>` + rows.map(r => `<span style="color:${colorOf(r.e)}">■</span> ${esc((r.e.short || r.e.name).split(' ')[0])} ${nf(r.v, 2)} m/s${r.z === 1 ? ' · submerso' : ''}`).join('<br>'), ev); })
-   .on('mouseleave', () => { vl.style('display', 'none'); hideTip(); });
-   return api(svg, { setTime(t) { const live = isFinite(t); entries.forEach((e, i) => { if (!live) { clips[i].attr('width', W); dots[i].style('display', 'none'); return; } const d = e.plan.dAt(Math.max(0, t)); clips[i].attr('width', x(d)); const dd = Math.max(0.05, Math.min(D - 0.05, d)); dots[i].style('display', t > 0 && t < e.plan.T ? null : 'none').attr('cx', x(dd)).attr('cy', y(Math.min(y.domain()[1], e.plan.speedAt(dd)))); }); } });
+    .on('mouseleave', () => { vl.style('display', 'none'); hideTip(); });
+  return api(svg, { setTime(t) { const live = isFinite(t); entries.forEach((e, i) => { if (!live) { clips[i].attr('width', W); dots[i].style('display', 'none'); return; } const d = e.plan.dAt(Math.max(0, t)); clips[i].attr('width', x(d)); const dd = Math.max(0.05, Math.min(D - 0.05, d)); dots[i].style('display', t > 0 && t < e.plan.T ? null : 'none').attr('cx', x(dd)).attr('cy', y(Math.min(y.domain()[1], e.plan.speedAt(dd)))); }); } });
 }
 
 export function srdps(el, entries, o = {}) {
@@ -153,7 +153,7 @@ export function srdps(el, entries, o = {}) {
   }
   styleAxis(svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0)));
   styleAxis(svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(v => nf(v, 1)).tickSizeOuter(0)));
-   svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').attr('fill', MUTE).style('font', `600 9px ${MONO}`).text('frequência (ciclos/min) →');
+  svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').attr('fill', MUTE).style('font', `600 9px ${MONO}`).text('frequência (ciclos/min) →');
   svg.append('text').attr('x', m.l + 4).attr('y', m.t + 2).attr('fill', MUTE).style('font', `600 9px ${MONO}`).text('↑ m por ciclo');
   const groups = entries.map(e => {
     const ps = pts.filter(p => p.e === e); const c = colorOf(e); const g = svg.append('g').attr('data-id', e.id).attr('data-o', e.isPro ? 0.9 : foc(e, o) ? 1 : 0.65).attr('opacity', e.isPro ? 0.9 : foc(e, o) ? 1 : 0.65);
@@ -173,7 +173,7 @@ export function srdps(el, entries, o = {}) {
 
 export function bracadas(el, entries, o = {}) {
   const { svg, W, H } = base(el); const { m, n, rh } = rowsFrame(svg, W, H, entries, o, { r: 52 });
-   const P0 = entries[0].plan; const D = P0.dist, L = P0.poolLen; const x = d3.scaleLinear([0, D], [m.l, W - m.r]); const bh = Math.max(5, rh * 0.62);
+  const P0 = entries[0].plan; const D = P0.dist, L = P0.poolLen; const x = d3.scaleLinear([0, D], [m.l, W - m.r]); const bh = Math.max(5, rh * 0.62);
   const y = i => m.t + i * rh + (rh - bh) / 2;
   for (let w = L; w < D; w += L) svg.append('line').attr('x1', x(w)).attr('x2', x(w)).attr('y1', m.t).attr('y2', m.t + n * rh).attr('stroke', 'rgba(234,246,255,.22)');
   styleAxis(svg.append('g').attr('transform', `translate(0,${m.t + n * rh + 2})`).call(d3.axisBottom(x).ticks(Math.min(10, Math.floor((W - m.l - m.r) / 60))).tickFormat(v => v + ' m').tickSizeOuter(0)));
@@ -201,13 +201,13 @@ export function parciais(el, entries, o = {}) {
   const cw = (W - m.l - m.r) / cols.length;
   const best = cols.map((_, j) => d3.min(data.filter((_, i) => !entries[i].isPro), r => r[j].split));
   const worst = d3.max(cols.map((_, j) => d3.max(data.filter((_, i) => !entries[i].isPro), r => r[j].split - best[j]))) || 1;
-   const col = d3.scaleSequential(d3.interpolateCividis).domain([worst, 0]);
+  const col = d3.scaleSequential(d3.interpolateCividis).domain([worst, 0]);
   cols.forEach((d, j) => svg.append('text').attr('x', m.l + cw * (j + 0.5)).attr('y', m.t - 8).attr('text-anchor', 'middle').attr('fill', AX).style('font', `600 9.5px ${MONO}`).text(`${d} m`));
   svg.append('text').attr('x', W - m.r + 6).attr('y', m.t - 8).attr('fill', AX).style('font', `600 9.5px ${MONO}`).text('total');
   const cells = [];
   entries.forEach((e, i) => {
     const g = svg.append('g').attr('data-id', e.id); const yy = m.t + i * rh;
-     data[i].forEach((s, j) => {
+    data[i].forEach((s, j) => {
       const dv = s.split - best[j]; const bg = e.isPro ? '#0b2a44' : col(Math.max(0, dv)); const lum = d3.hsl(bg).l;
       const r = g.append('rect').attr('x', m.l + cw * j + 1).attr('y', yy + 1).attr('width', cw - 2).attr('height', rh - 2).attr('fill', bg);
       const t = g.append('text').attr('x', m.l + cw * (j + 0.5)).attr('y', yy + rh / 2 + 4).attr('text-anchor', 'middle').attr('fill', lum > 0.55 ? '#041226' : '#eaf6ff').style('font', `600 ${cw < 52 ? 9.5 : 11}px ${MONO}`).text(nf(s.split, 2));
@@ -225,7 +225,7 @@ export function perda(el, entry, other, o = {}) {
   const { svg, W, H } = base(el); const m = { l: 96, r: 70, t: 26, b: 18 };
   const p = entry && entry.plan; const pro = p && (p.pro || null);
   if (!p || !pro || entry.isPro) { svg.append('text').attr('x', W / 2).attr('y', H / 2).attr('text-anchor', 'middle').attr('fill', AX).style('font', `600 12px ${SANS}`).text('Selecione um nadador'); return api(svg); }
-    const parts = (P) => [['Saída 0–15 m', P.zones.start - pro.zones.start, '#2FE0F0'], ['Viradas', P.zones.turns - pro.zones.turns, '#FFD23F'], ['Nado limpo', P.zones.clean - pro.zones.clean, '#2b7bc0'], ['Chegada', P.zones.finish - pro.zones.finish, '#eaf6ff']];
+  const parts = (P) => [['Saída 0–15 m', P.zones.start - pro.zones.start, '#2FE0F0'], ['Viradas', P.zones.turns - pro.zones.turns, '#FFD23F'], ['Nado limpo', P.zones.clean - pro.zones.clean, '#2b7bc0'], ['Chegada', P.zones.finish - pro.zones.finish, '#eaf6ff']];
   const A = parts(p).filter(r => p.laps > 1 || p.relay || r[0] !== 'Viradas'); const tot = p.T - pro.T;
   const B = other && other.plan && other !== entry ? parts(other.plan).filter(r => p.laps > 1 || p.relay || r[0] !== 'Viradas') : null;
   const cats = [...A.map(r => r[0]), 'Total'];
@@ -269,7 +269,7 @@ export function panorama(el, rows, metric, pros, o = {}) {
     const r0 = Math.max(1.6, Math.min(3.6, (cw - 30) / Math.max(40, rs.length) * 1.1)); const cy = pad.t + (ch - pad.t - pad.b) / 2; const half = (ch - pad.t - pad.b) / 2 - 2;
     const placed = []; const sorted = [...rs].sort((a, b) => a.v - b.v);
     sorted.forEach(r => { const px = x(r.v); let yy = 0; for (let j = 0; j < 80; j++) { const c = j === 0 ? 0 : (j % 2 ? 1 : -1) * Math.ceil(j / 2) * r0 * 1.9; if (!placed.some(p => Math.abs(p.x - px) < r0 * 1.9 && Math.abs(p.y - c) < r0 * 1.9)) { yy = c; break; } yy = c; } yy = Math.max(-half, Math.min(half, yy)); placed.push({ x: px, y: yy }); r.px = px; r.py = cy + yy; });
-     g.append('line').attr('x1', x(med)).attr('x2', x(med)).attr('y1', pad.t).attr('y2', ch - pad.b).attr('stroke', 'rgba(234,246,255,.6)').attr('stroke-dasharray', '3 3');
+    g.append('line').attr('x1', x(med)).attr('x2', x(med)).attr('y1', pad.t).attr('y2', ch - pad.b).attr('stroke', 'rgba(234,246,255,.6)').attr('stroke-dasharray', '3 3');
     g.selectAll('circle').data(sorted).join('circle').attr('cx', r => r.px).attr('cy', r => r.py).attr('r', r0).attr('fill', r => r.isYou ? YOU : (COMP_COLORS[r.comp] || '#8db3cf')).attr('opacity', 0.85).style('cursor', 'pointer')
       .on('mousemove', (ev, r) => showTip(`<b>${esc(r.name)}</b> · ${esc(r.team || '')}<br>${r.comp} ${r.year} · ${fmtTime(r.time)}<br>${metric.label}: <b>${metric.fmt(r.v)}${metric.unit ? ' ' + metric.unit : ''}</b>`, ev)).on('mouseleave', hideTip)
       .on('click', (ev, r) => o.onPick && o.onPick(r));
@@ -326,7 +326,7 @@ export function passagens(el, entries, o = {}) {
 
 export function correlacoes(el, rows, mets, o = {}) {
   const { svg, W, H } = base(el, 260); const n = mets.length; if (rows.length < 5) return api(svg);
- const byCode = d3.group(rows, r => r.code); const Z = rows.map(r => ({ r, z: {} }));
+  const byCode = d3.group(rows, r => r.code); const Z = rows.map(r => ({ r, z: {} }));
   mets.forEach(m => { for (const [, rs] of byCode) { const v = rs.map(r => r.sum[m.k]).filter(isFinite); const mu = d3.mean(v), sd = d3.deviation(v) || 1; rs.forEach(r => { const zz = Z.find(q => q.r === r); zz.z[m.k] = isFinite(r.sum[m.k]) ? (r.sum[m.k] - mu) / sd : NaN; }); } });
   if (o.partial !== false && mets.some(m => m.k === 'q')) { mets.forEach(m => { if (m.k === 'q') return; const p = Z.filter(q => isFinite(q.z[m.k]) && isFinite(q.z.q)); const mq = d3.mean(p, q => q.z.q), mm = d3.mean(p, q => q.z[m.k]); let cv = 0, vq = 0; p.forEach(q => { cv += (q.z.q - mq) * (q.z[m.k] - mm); vq += (q.z.q - mq) ** 2; }); const bq = cv / (vq || 1); Z.forEach(q => { if (isFinite(q.z[m.k])) q.z[m.k] = q.z[m.k] - mm - bq * (q.z.q - mq); }); }); }
   const pear = (a, b) => { const p = Z.filter(q => isFinite(q.z[a]) && isFinite(q.z[b])); if (p.length < 5) return NaN; const ma = d3.mean(p, q => q.z[a]), mb = d3.mean(p, q => q.z[b]); let sab = 0, sa = 0, sb = 0; p.forEach(q => { const da = q.z[a] - ma, db = q.z[b] - mb; sab += da * db; sa += da * da; sb += db * db; }); return sab / Math.sqrt(sa * sb || 1); };
@@ -346,7 +346,7 @@ export function correlacoes(el, rows, mets, o = {}) {
     const r = pear(a, b); const mx = d3.mean(pts, q => q.z[a]), my = d3.mean(pts, q => q.z[b]); const sl = r * (d3.deviation(pts, q => q.z[b]) / (d3.deviation(pts, q => q.z[a]) || 1)); const [d0, d1] = x.domain();
     right.append('line').attr('x1', x(d0)).attr('x2', x(d1)).attr('y1', y(my + sl * (d0 - mx))).attr('y2', y(my + sl * (d1 - mx))).attr('stroke', '#FFD23F').attr('stroke-width', 2);
     right.append('text').attr('x', x0 + w).attr('y', oy + 10).attr('text-anchor', 'end').attr('fill', '#FFD23F').style('font', `700 13px ${MONO}`).text(`r = ${nf(r, 2)} · n = ${pts.length}`);
-     right.append('text').attr('x', x0 + w / 2).attr('y', oy + h + 30).attr('text-anchor', 'middle').attr('fill', AX).style('font', `600 10.5px ${SANS}`).text(`${ma.label} (z) →`); right.append('text').attr('x', x0 + 4).attr('y', oy - 4).attr('fill', AX).style('font', `600 10.5px ${SANS}`).text(`↑ ${mb.label} (z)`);
+    right.append('text').attr('x', x0 + w / 2).attr('y', oy + h + 30).attr('text-anchor', 'middle').attr('fill', AX).style('font', `600 10.5px ${SANS}`).text(`${ma.label} (z) →`); right.append('text').attr('x', x0 + 4).attr('y', oy - 4).attr('fill', AX).style('font', `600 10.5px ${SANS}`).text(`↑ ${mb.label} (z)`);
     cells.selectAll('rect').attr('stroke', d => (d[0] === a && d[1] === b) || (d[0] === b && d[1] === a) ? '#FFD23F' : 'none');
   };
   const pairs = []; mets.forEach((ma, i) => mets.forEach((mb, j) => pairs.push([ma.k, mb.k, i, j, i === j ? 1 : pear(ma.k, mb.k)])));

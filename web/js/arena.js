@@ -13,7 +13,7 @@ const lerp = (a, b, u) => a + (b - a) * u;
 const ease = u => u * u * (3 - 2 * u);
 
 function ctex(w, h, draw, opts = {}) {
-    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'); draw(g, w, h);
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'); draw(g, w, h);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   if (opts.repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; }
   t.userData.canvas = cv; return t;
@@ -50,7 +50,7 @@ export class Arena {
     this.speed = 1; this.t = 0; this.time = 0; this.state = 'idle'; this.paused = false; this.excite = 0.15; this.cubeOn = false;
     this.youCfg = null; this.swimmers = []; this.race = null; this.showRecord = true;
     const r = this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
-      r.setPixelRatio(Math.min(1.75, window.devicePixelRatio || 1)); r.outputColorSpace = THREE.SRGBColorSpace;
+    r.setPixelRatio(Math.min(1.75, window.devicePixelRatio || 1)); r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
     r.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';
     el.appendChild(r.domElement);
@@ -86,7 +86,7 @@ export class Arena {
     const back = new THREE.Mesh(new THREE.BoxGeometry(74, 16, 0.6), new THREE.MeshStandardMaterial({ color: '#081a2e', roughness: 0.9 }));
     back.position.set(25, 8, 27.8); g.add(back);
     this.ledTex = ctex(2048, 64, (c, w, h) => {
-       c.fillStyle = '#04101f'; c.fillRect(0, 0, w, h); c.font = '700 40px "Big Shoulders Display", Impact, sans-serif'; c.textBaseline = 'middle';
+      c.fillStyle = '#04101f'; c.fillRect(0, 0, w, h); c.font = '700 40px "Big Shoulders Display", Impact, sans-serif'; c.textBaseline = 'middle';
       const items = ['RAIA', 'INTERUSP', 'TUSCA', 'NATAÇÃO UNIVERSITÁRIA', '2023 — 2026', 'VISUALIZAÇÃO COMPUTACIONAL'];
       let x = 20; let i = 0; while (x < w) { c.fillStyle = i % 2 ? '#2FE0F0' : '#FFD23F'; const t = items[i % items.length]; c.fillText(t, x, h / 2 + 2); x += c.measureText(t).width + 30; c.fillStyle = '#FF5468'; c.fillText('◆', x, h / 2); x += 50; i++; }
     }, { repeat: true });
@@ -145,9 +145,9 @@ export class Arena {
     const mkC = (w, d, x, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, d), coping); m.position.set(x, DECK + 0.02, z); g.add(m); };
     mkC(L + 0.8, 0.4, x0 + L / 2, -PW / 2 - 0.2); mkC(L + 0.8, 0.4, x0 + L / 2, PW / 2 + 0.2); mkC(0.4, PW, x0 - 0.2, 0); mkC(0.4, PW, x0 + L + 0.2, 0);
     const pad = new THREE.MeshStandardMaterial({ color: '#141b24', roughness: 0.4 });
-   for (let i = 0; i < LANES; i++) for (const x of [x0 + 0.02, x0 + L - 0.02]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.9, 2.2), pad); m.position.set(x, -0.25, laneZ(i)); g.add(m); }
+    for (let i = 0; i < LANES; i++) for (const x of [x0 + 0.02, x0 + L - 0.02]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.9, 2.2), pad); m.position.set(x, -0.25, laneZ(i)); g.add(m); }
     this.waterMat = new THREE.ShaderMaterial({
-       vertexShader: WATER_VS, fragmentShader: WATER_FS, transparent: true, depthWrite: false,
+      vertexShader: WATER_VS, fragmentShader: WATER_FS, transparent: true, depthWrite: false,
       uniforms: { uTime: { value: 0 }, uCam: { value: new THREE.Vector3() }, uDeep: { value: new THREE.Color('#054a78') }, uShallow: { value: new THREE.Color('#128bb8') }, uSky: { value: new THREE.Color('#4f7fa6') } }
     });
     const wg = new THREE.PlaneGeometry(L, PW, Math.round(L * 2), 50); wg.rotateX(-Math.PI / 2);
@@ -176,7 +176,7 @@ export class Arena {
     }
     const bodyM = new THREE.MeshStandardMaterial({ color: '#d9e2ea', roughness: 0.5 }); const topM = new THREE.MeshStandardMaterial({ color: '#1b2633', roughness: 0.9 });
     for (let i = 0; i < LANES; i++) {
-       const num = ctex(128, 128, (c, w, h) => { c.fillStyle = '#0b1b2e'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffffff'; c.font = '900 96px "Big Shoulders Display", Impact, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(i), w / 2, h / 2 + 6); });
+      const num = ctex(128, 128, (c, w, h) => { c.fillStyle = '#0b1b2e'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffffff'; c.font = '900 96px "Big Shoulders Display", Impact, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(i), w / 2, h / 2 + 6); });
       const nm = new THREE.MeshStandardMaterial({ map: num, roughness: 0.6 });
       const h = BLOCK_TOP - DECK;
       const b = new THREE.Mesh(new THREE.BoxGeometry(0.5, h, 0.56), [nm, nm, bodyM, bodyM, nm, nm]); b.position.set(x0 + BLOCK_X - 0.02, DECK + h / 2, laneZ(i)); g.add(b);
@@ -197,7 +197,7 @@ export class Arena {
     caus.rotation.x = -Math.PI / 2; caus.position.set(x0 + L / 2, -DEPTH + 0.05, 0); g.add(caus);
     const SP = ['RAIA', 'INTERUSP', 'TUSCA', 'ICMC · USP', 'SCC5836', 'VISUALIZAÇÃO', 'BORA, TIME!', 'ÁGUA • DADOS', 'NADA QUE NADA', 'SPLASH'];
     const spTex = (t, k) => ctex(512, 96, (c, w, h) => { c.fillStyle = k % 2 ? '#0B3D91' : '#041226'; c.fillRect(0, 0, w, h); c.fillStyle = k % 3 === 0 ? '#FFD23F' : '#eaf6ff'; c.font = '900 62px "Big Shoulders Display", Impact, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, w / 2, h / 2 + 3); c.fillStyle = '#2FE0F0'; c.fillRect(0, h - 8, w, 8); });
-     let kk = 0; for (let px = x0 + 3; px < x0 + L - 3; px += 6.2) [-1, 1].forEach(sd => { const b = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.85, 0.08), new THREE.MeshStandardMaterial({ map: spTex(SP[kk % SP.length], kk), roughness: 0.6 })); b.position.set(px + 2.8, DECK + 0.45, sd * (PW / 2 + 2.6)); b.rotation.y = sd > 0 ? Math.PI : 0; g.add(b); kk++; });
+    let kk = 0; for (let px = x0 + 3; px < x0 + L - 3; px += 6.2) [-1, 1].forEach(sd => { const b = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.85, 0.08), new THREE.MeshStandardMaterial({ map: spTex(SP[kk % SP.length], kk), roughness: 0.6 })); b.position.set(px + 2.8, DECK + 0.45, sd * (PW / 2 + 2.6)); b.rotation.y = sd > 0 ? Math.PI : 0; g.add(b); kk++; });
     const dial = new THREE.Mesh(new THREE.CircleGeometry(1.2, 40), new THREE.MeshBasicMaterial({ map: ctex(256, 256, (c, w, h) => { c.fillStyle = '#f4f7fb'; c.beginPath(); c.arc(w / 2, h / 2, w / 2 - 4, 0, Math.PI * 2); c.fill(); c.lineWidth = 10; c.strokeStyle = '#041226'; c.stroke(); c.fillStyle = '#041226'; c.font = '700 26px JetBrains Mono, monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; for (let k = 0; k < 12; k++) { const an = k / 12 * Math.PI * 2 - Math.PI / 2; c.fillText(String(k * 5 || 60), w / 2 + Math.cos(an) * 92, h / 2 + Math.sin(an) * 92); } }) }));
     dial.position.set(x0 + L + 1.4, 2.6, -PW / 2 - 1.2); dial.rotation.y = -Math.PI / 2 + 0.5; g.add(dial);
     const hand = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.0, 0.02), new THREE.MeshBasicMaterial({ color: '#FF5468' })); hand.geometry.translate(0, 0.45, 0.01); hand.position.copy(dial.position); hand.rotation.y = dial.rotation.y; g.add(hand); this.paceHand = hand;
@@ -258,7 +258,7 @@ export class Arena {
   setCrowdTeams(teams) {
     const c = new THREE.Color(); const n = teams.length;
     this.crowd.forEach((p, i) => {
-       if (!n) { p.team = -1; this.cTorso.setColorAt(i, c.set(p.sh)); return; }
+      if (!n) { p.team = -1; this.cTorso.setColorAt(i, c.set(p.sh)); return; }
       const sec = Math.min(n - 1, Math.floor(((p.x + 7) / 64) * n));
       if (p.r < 0.72) { p.team = sec; this.cTorso.setColorAt(i, c.set(teams[sec].color)); } else { p.team = -1; this.cTorso.setColorAt(i, c.set(p.sh)); }
     });
@@ -353,8 +353,8 @@ export class Arena {
   bindPointer() {
     const cv = this.renderer.domElement; let down = false, lx = 0, ly = 0;
     cv.addEventListener('pointerdown', e => { down = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); if (!this.cubeOn && this.mode === 'race' && this.camMode !== 'livre' && this.camMode !== 'voce') { this.orbitFromCamera(); this.setCamera('livre'); this.cb.onCamera && this.cb.onCamera('livre'); } });
-      cv.addEventListener('pointermove', e => {
-        if (!down) return; const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+    cv.addEventListener('pointermove', e => {
+      if (!down) return; const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
       if (!this.cubeOn && this.camMode === 'voce') { const f = this.follow3 = this.follow3 || { az: 0, el: 0.35, r: 7.6 }; f.az -= dx * 0.006; f.el = clamp(f.el + dy * 0.004, 0.06, 1.35); return; }
       const o = this.cubeOn ? this.cubeOrbit : this.orbit; if (!o) return;
       o.az -= dx * 0.006; o.el = clamp(o.el + dy * 0.004, 0.05, 1.45);
@@ -410,10 +410,10 @@ export class Arena {
     for (const s of (this.mode === 'race' || this.mode === 'showcase') ? this.swimmers : []) {
       const sw = s.act || s.sw; if (!sw || !sw.root.visible) continue; const p = sw.root.position; const by = sw.body.position.y;
       if (p.x < this.x0 || p.x > this.x0 + this.poolLen || Math.abs(p.z) > PW / 2) continue;
-     if (by < -0.25 && Math.random() < 0.9) this.bubble(p.x, by - 0.1, p.z, 2, 0.35);
+      if (by < -0.25 && Math.random() < 0.9) this.bubble(p.x, by - 0.1, p.z, 2, 0.35);
       else if (by < 0.2 && by > -0.25 && Math.random() < 0.35) this.bubble(p.x - Math.cos(sw.root.rotation.y) * 0.9, -0.3, p.z, 1, 0.3);
       if (by < 0.2 && by > -0.3 && Math.random() < dt * 2.2) this.ring(p.x + Math.cos(sw.root.rotation.y) * 0.6, p.z + (Math.random() - 0.5) * 0.4, 0.8);
-     }
+    }
     if (this.caustic) { this.caustic.offset.x = (this.time * 0.018) % 1; this.caustic.offset.y = (Math.sin(this.time * 0.21) * 0.06); }
     if (this.paceHand) this.paceHand.rotation.z = -((this.time % 60) / 60) * Math.PI * 2;
     if (this.officials) this.officials.forEach((o, i) => { o.rotation.y += Math.sin(this.time * 0.6 + i) * 0.002; if (o.userData.arm) o.userData.arm.rotation.x = -0.9 - (this.mode === 'race' && this.t > -2 && this.t < 0.4 ? 1.4 : 0.15 * Math.sin(this.time + i)); });
@@ -426,7 +426,7 @@ export class Arena {
   ticker(text) {
     if (!this.tickEl) { const d = document.createElement('div'); d.style.cssText = "position:absolute;left:50%;top:62px;transform:translateX(-50%);padding:6px 12px;background:rgba(4,18,38,.82);border:1px solid rgba(255,210,63,.45);color:#FFD23F;font:700 12.5px/1.2 Barlow,sans-serif;letter-spacing:.03em;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none"; this.overlay.appendChild(d); this.tickEl = d; }
     this.tickEl.textContent = text; this.tickEl.style.opacity = '1'; clearTimeout(this._tk); this._tk = setTimeout(() => { this.tickEl.style.opacity = '0'; }, 3200);
-   }
+  }
   updateEvents(dt) {
     this.evs = this.evs || []; if (this.nextEv == null) this.nextEv = this.time + 7;
     const busy = this.cubeOn || (this.mode === 'race' && this.state === 'countdown');
@@ -527,7 +527,7 @@ export class Arena {
   start() { if (!this.race) return; this.t = -3.4; this.state = 'countdown'; this.paused = false; this.setCube(false); this.excite = 0.3; this.flashed = {}; this.swimmers.forEach(s => { s.finished = false; s.enteredLeg = -1; s.legI = null; }); this._leadLane = null; this.cb.onState && this.cb.onState('racing'); }
   pause() { this.paused = true; }
   play() { if (!this.race) return; if (this.state === 'finished' || this.t >= this.race.Tmax + 2) { this.t = -0.5; } this.state = 'replay'; this.paused = false; this.flashed = this.flashed || {}; }
- seek(t) { if (!this.race) return; this.t = t; this.paused = true; if (this.state !== 'finished') this.state = 'replay'; }
+  seek(t) { if (!this.race) return; this.t = t; this.paused = true; if (this.state !== 'finished') this.state = 'replay'; }
   standings() {
     const t = this.t;
     return this.swimmers.map(s => ({ lane: s.lane, short: s.short || s.name || '', team: s.team || '', color: s.color, isYou: s.isYou, T: s.T, place: s.place, d: s.traj ? s.traj.dAt(Math.max(0, t)) : 0, done: t >= s.T }))
@@ -582,7 +582,7 @@ export class Arena {
     if (this.state === 'racing' && t > 2.5) {
       let best = null, bd = -1; for (const s of this.swimmers) { const d = s.traj.dAt(t); if (d > bd) { bd = d; best = s; } }
       if (best && this._leadLane !== best.lane && bd < R.dist - 1.5) {
-          if (this._leadLane != null && performance.now() - (this._leadT || 0) > 2200) { this.flash(`${(best.short || best.name || '').split(' ')[0].toUpperCase()} ASSUME A PONTA`, best.isYou ? '#FFD23F' : '#2FE0F0', 1100); this._leadT = performance.now(); this.excite = Math.min(1, this.excite + 0.25); this.snd && this.snd.cheer(0.5); }
+        if (this._leadLane != null && performance.now() - (this._leadT || 0) > 2200) { this.flash(`${(best.short || best.name || '').split(' ')[0].toUpperCase()} ASSUME A PONTA`, best.isYou ? '#FFD23F' : '#2FE0F0', 1100); this._leadT = performance.now(); this.excite = Math.min(1, this.excite + 0.25); this.snd && this.snd.cheer(0.5); }
         this._leadLane = best.lane;
       }
     }
@@ -598,7 +598,7 @@ export class Arena {
       }
       if (t < s.T) s.finished = false;
       this.placeSwimmer(s, d, t, dt, R.spec.code);
-     }
+    }
     if (this.recordTraj && this.showRecord && t > 0) { const d = this.recordTraj.dAt(t); const p = this.recordTraj.pos(d); this.recordLine.visible = t < this.recordTraj.T + 0.2; this.recordLine.position.x = this.x0 + p.x; }
     else this.recordLine.visible = false;
     if ((this.state === 'racing') && t > R.Tmax + 2.2) {
@@ -660,7 +660,7 @@ export class Arena {
       const pe = tr.pos(dist); const xf = x0 + pe.x - pe.dir * 0.55;
       sw.root.position.set(xf, 0, z); sw.root.rotation.y = Math.PI / 2;
       const since = t - tr.T; const cele = since > 0.8 && (s.place === 1 || s.isYou);
-     const r = pose(sw, cele ? 'celebrate' : 'tread', this.time + s.seed, 0, { kind: sw.cfg.celebration, inWater: true });
+      const r = pose(sw, cele ? 'celebrate' : 'tread', this.time + s.seed, 0, { kind: sw.cfg.celebration, inWater: true });
       orient(sw, Q_STAND, 0); sw.body.position.set(0, -0.36 + r.y, 0);
       if (cele && sw.cfg.celebration === 'splash' && Math.random() < 0.3) this.emit(xf, 0.05, z, 3, 0.8, 2.2);
       s.foam.material.opacity = Math.max(0, s.foam.material.opacity - dt);
@@ -682,7 +682,7 @@ export class Arena {
       const depth = -0.18 - 0.5 * Math.sin(Math.PI * Math.pow(u, 0.8));
       const slope = 0.5 * Math.PI * Math.cos(Math.PI * Math.pow(u, 0.8)) * 0.35;
       pose(sw, 'stream', this.time * 1.1, 0, { kick: 1 });
-       const tw = ease(clamp(w / 3, 0, 1));
+      const tw = ease(clamp(w / 3, 0, 1));
       const rollIn = !zi.first ? (backNow ? Math.PI * tw : Math.PI * (1 - tw)) : (backNow ? Math.PI : 0);
       orient(sw, Q_STAND, Math.PI / 2 + slope, rollIn);
       sw.body.position.set(0, depth, 0);
@@ -848,7 +848,7 @@ export class Arena {
   }
   updateCube() {
     const c = this.cube, o = this.cubeOrbit; const t = clamp(this.t, 0, this.race.Tmax);
-    if (!this.paused && this.state !== 'finished') { }
+    if (!this.paused && this.state !== 'finished') {  }
     c.plane.position.y = t * c.SY; c.ring.position.y = t * c.SY;
     for (const { s, mk } of c.markers) { const tt = Math.min(t, s.T); const d = s.traj.dAt(tt); mk.position.set(d * c.SX, tt * c.SY, c.Z(s.lane)); }
     c.camera.position.set(o.r * Math.cos(o.el) * Math.sin(o.az), o.r * Math.sin(o.el), o.r * Math.cos(o.el) * Math.cos(o.az)); c.camera.lookAt(o.target);

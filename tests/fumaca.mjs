@@ -20,7 +20,7 @@ const t0 = Date.now();
 await page.goto(url, { waitUntil: 'load' });
 await esperarPronta(page);
 console.log(`carregou em ${Date.now() - t0} ms`);
-const R2 = (await page.evaluate(() => Number(window.RAIA_RELEASE || 1))) >= 2;
+const R2 = (await page.evaluate(() => Number(window.RAIA_RELEASE || 2))) >= 2;
 console.log('release-' + (R2 ? 2 : 1));
 const TABS = ['inicio', 'vestiario', 'arena', 'raiox', ...(R2 ? ['calc'] : []), 'obs', 'metodo'];
 const SO_R2 = ['Calculadora', 'Perfis', 'Coordenadas', 'Combinações', 'Concentração'];

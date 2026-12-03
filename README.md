@@ -6,7 +6,7 @@
 
 Monte seu nadador, nade contra os finalistas reais e investigue as provas com visões coordenadas.
 
-[**raia.jaderlouis.com.br**](https://raia.jaderlouis.com.br) · [Vídeo da 1ª entrega](https://www.youtube.com/watch?v=95Qi5o8GiNw) · [Relatório (PDF)](entregas/etapa1/relatorio.pdf)
+[**raia.jaderlouis.com.br**](https://raia.jaderlouis.com.br) · 2ª entrega: [relatório (PDF)](entregas/etapa2/relatorio.pdf) e [vídeo](https://github.com/Prism411/raia-scc5836/releases/tag/v2.0.0) · 1ª entrega: [relatório (PDF)](entregas/etapa1/relatorio.pdf) e [vídeo](https://www.youtube.com/watch?v=95Qi5o8GiNw)
 
 Jáder Louis de Souza Gonçalves (nº USP 17753116) · SCC5836 Visualização Computacional, prof. Jean R. Ponciano · ICMC-USP, 2026
 
@@ -38,14 +38,14 @@ Jáder Louis de Souza Gonçalves (nº USP 17753116) · SCC5836 Visualização Co
 | Etapa | Data | Material |
 |---|---|---|
 | 1ª entrega | 15/11/2026 | [relatório](entregas/etapa1/relatorio.pdf) ([fonte LaTeX](entregas/etapa1/relatorio.tex)), [vídeo](https://www.youtube.com/watch?v=95Qi5o8GiNw), código e dados deste repositório |
-| 2ª entrega | 03/12/2026 | em preparação |
+| 2ª entrega | 03/12/2026 | [relatório](entregas/etapa2/relatorio.pdf) ([fonte LaTeX](entregas/etapa2/relatorio.tex)), [vídeo](https://github.com/Prism411/raia-scc5836/releases/tag/v2.0.0), código e dados deste repositório |
 
-A variável `RAIA_RELEASE` define o que a interface mostra.
+Cada entrega tem uma versão marcada no GitHub: [v1.0.0](https://github.com/Prism411/raia-scc5836/releases/tag/v1.0.0) (1ª entrega) e [v2.0.0](https://github.com/Prism411/raia-scc5836/releases/tag/v2.0.0) (2ª entrega). A variável `RAIA_RELEASE` define o que a interface mostra.
 
-- **release-1 (1ª entrega)** é a versão no ar: Início, Vestiário, Arena 3D com placar e câmeras, Raio-X, Método (Q1, Q2, Q3 e Q6) e o Observatório com Enxame, Nível, Ranking e Equipe × prova.
-- **release-2 (2ª entrega)**: a Calculadora, as visões Perfis, Coordenadas, Combinações e Concentração (Q4 e Q5), as duas visões lado a lado com seleção ligada, o pincel no Enxame e os gráficos sincronizados da Arena já estão no código e ficam desligados na release-1 pela constante `R2` de `web/RAIA.dc.html`.
+- **release-1 (1ª entrega)**: Início, Vestiário, Arena 3D com placar e câmeras, Raio-X, Método (Q1 a Q4) e o Observatório com Enxame, Nível, Ranking e Equipe × prova. Para vê-la: `RAIA_RELEASE=1 npm run dev`.
+- **release-2 (2ª entrega)** é a versão no ar e o padrão do código: acrescenta a Calculadora, as visões Perfis, Coordenadas, Combinações e Concentração (Q5 e Q6), as duas visões lado a lado com seleção ligada, o pincel no Enxame, a faixa nos eixos das Coordenadas, o laço e o zoom semântico nos Perfis e os gráficos sincronizados da Arena.
 
-Este README descreve o projeto completo; as seções sobre as partes acima valem a partir da release-2.
+Este README descreve o projeto completo, na release-2.
 
 ## Propósito
 
@@ -65,9 +65,9 @@ Cada questão tem um atalho na tela **Método**, que leva direto à visão que a
 | Q1 | O nível está subindo? | Índice Técnico (IT) mediano: InterUSP 556 → 524 e TUSCA 633 → 527 entre 2023 e 2026 | Nível |
 | Q2 | InterUSP e TUSCA têm o mesmo nível? | IT mediano de 529 contra 547 | Enxame |
 | Q3 | Quem domina cada prova? | Blocos de especialização por equipe, com ranking por edição | Matriz equipe × prova |
-| Q4 | Existem perfis de atletas? | k-means com 4 grupos sobre a PCA dos perfis multiprovas | Perfis |
-| Q5 | Os pontos dependem de poucos atletas? | Curvas de Lorenz e índice de Gini por equipe | Concentração |
-| Q6 | Onde se perde tempo para a elite? | No nado (57%), na saída (16%) e nas viradas (21%) | Raio-X |
+| Q4 | Onde se perde tempo para a elite? | No nado (57%), na saída (16%) e nas viradas (21%) | Raio-X |
+| Q5 | Existem perfis de atletas? | Quatro grupos (k-means sobre a PCA), mas pouco separados: as duas componentes explicam cerca de 40% da variância | Perfis |
+| Q6 | Os pontos dependem de poucos atletas? | Sim: Gini de 0,56 (LAP) a 0,78 (MED RIBEIRÃO); na POLI, 7 de 64 atletas fazem metade dos pontos | Concentração |
 
 ![Tela Método: dados, questões com atalhos e referência PRO](docs/img/metodo.jpg)
 
@@ -246,8 +246,8 @@ Requisitos: Node 22 ou mais novo.
 git clone https://github.com/Prism411/raia-scc5836.git && cd raia-scc5836
 npm install                 # ferramentas de teste e vendorização
 (cd server && npm install)  # servidor
-npm run dev                 # http://localhost:8080 (release-1)
-RAIA_RELEASE=2 npm run dev  # com as partes da 2ª entrega ligadas
+npm run dev                 # http://localhost:8080 (release-2)
+RAIA_RELEASE=1 npm run dev  # interface da 1ª entrega
 ```
 
 Só a interface, sem conta nem ranking, também funciona como arquivo estático:
@@ -294,6 +294,7 @@ web/                 interface servida
 server/              API Fastify + SQLite e testes
 dados/               construção do conjunto (construir.py, comparar.py, FONTES.md)
 entregas/etapa1/     relatório da 1ª entrega (PDF, LaTeX e figuras)
+entregas/etapa2/     relatório da 2ª entrega (PDF, LaTeX, figuras, numeros.json e figuras.py)
 tests/               fumaça, conta e comparação visual
 scripts/             vendorização e guarda de CPF
 docs/img/            imagens deste README

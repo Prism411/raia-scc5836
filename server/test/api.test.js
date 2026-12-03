@@ -35,7 +35,7 @@ test('regras de nome', () => {
 });
 
 test('limites de tempo vêm da base real', () => {
- const lim = carregarLimites(path.join(WEB, 'data', 'natacao.json'));
+  const lim = carregarLimites(path.join(WEB, 'data', 'natacao.json'));
   assert.ok(lim['50L|M'] > 15 && lim['50L|M'] < 30, `50L M = ${lim['50L|M']}`);
   assert.ok(lim['400L|F'] > 200);
 });

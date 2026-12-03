@@ -3,7 +3,6 @@ import json
 import sys
 from collections import Counter
 
-
 def carregar(p):
     d = json.load(open(p))
     ev = {(e['c'], e['y'], e['cd'], e['s']): (i, e) for i, e in enumerate(d['events'])}
@@ -13,11 +12,9 @@ def carregar(p):
         res.setdefault((e['c'], e['y'], e['cd'], e['s']), []).append(r)
     return d, ev, res
 
-
 def linha(r, ath):
     nome = ath[r['a']]['n'] if 'a' in r else r.get('n', '')
     return (r.get('p'), r['t'], r.get('tm'), r['pt'], r.get('st'), r.get('k'), r.get('q'), nome)
-
 
 def main(novo, ref):
     dn, en, rn = carregar(novo)
@@ -49,7 +46,6 @@ def main(novo, ref):
     for x in exemplos: print('  ', x)
     v1, v2 = dn['meta']['validation'], dr['meta']['validation']
     print(f"validação contra as súmulas gerais: {v1['geral_match']}/{v1['geral_total']} x {v2['geral_match']}/{v2['geral_total']}")
-
 
 if __name__ == '__main__':
     main(*sys.argv[1:3])

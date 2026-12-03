@@ -22,7 +22,7 @@ const PAL = {
   TUSCA: { UFSCAR: '#E69F00', CAASO: '#D55E00', POLI: '#56B4E9', LEU: '#CC79A7', LAP: '#009E73', LAURP: '#B9A6F5', UFABC: '#C29A4A', MACK: '#F2A7A7', 'MAUÁ': '#9AA8B5', AXIS: '#7FD1C0', USCS: '#E3C9A4', UNIFEI: '#8E86F0' }
 };
 export const TEAM_NAMES = {
- POLI: 'Poli USP', 'MED PINHEIROS': 'Medicina USP Pinheiros', 'MED RIBEIRÃO': 'Medicina USP Ribeirão (AAARL)', FEA: 'FEA USP', CAASO: 'CAASO · USP São Carlos',
+  POLI: 'Poli USP', 'MED PINHEIROS': 'Medicina USP Pinheiros', 'MED RIBEIRÃO': 'Medicina USP Ribeirão (AAARL)', FEA: 'FEA USP', CAASO: 'CAASO · USP São Carlos',
   SANFRAN: 'Sanfran · Direito USP', ODONTO: 'Odonto USP', ESALQ: 'ESALQ USP', 'FARMÁCIA': 'Farmácia USP', UFSCAR: 'UFSCar', LEU: 'LEU Unicamp', MACK: 'Mackenzie',
   'MAUÁ': 'Mauá', UFABC: 'UFABC', UNIFEI: 'UNIFEI', USCS: 'USCS', LAP: 'LAP', LAURP: 'LAURP', AXIS: 'AXIS'
 };
@@ -115,7 +115,7 @@ function estimateSigma(athletes) {
     for (const r of a.ind) { if (r.demo) continue; const k = r.comp + '|' + r.code; (by[k] = by[k] || []).push(r); }
     for (const arr of Object.values(by)) {
       arr.sort((x, y) => x.year - y.year);
-       for (let i = 1; i < arr.length; i++) if (arr[i].year - arr[i - 1].year === 1) logs.push(Math.log(arr[i].time / arr[i - 1].time));
+      for (let i = 1; i < arr.length; i++) if (arr[i].year - arr[i - 1].year === 1) logs.push(Math.log(arr[i].time / arr[i - 1].time));
     }
   }
   const med = median(logs);
@@ -195,7 +195,7 @@ export function athleteFeatures(a, results) {
   const best = {};
   for (const r of rs) if (!r.relay && r.status === 'OK' && (!best[r.code] || r.it > best[r.code].it)) best[r.code] = r;
   const vals = Object.values(best); if (!vals.length) return null;
-   const level = mean(vals.map(r => r.it));
+  const level = mean(vals.map(r => r.it));
   const byStroke = {}; for (const r of vals) (byStroke[r.stroke] = byStroke[r.stroke] || []).push(r.it);
   const spec = ['L', 'C', 'P', 'B', 'M'].map(s => byStroke[s] ? (Math.max(...byStroke[s]) - level) / 100 + 0.35 : 0);
   const dist = mean(vals.map(r => Math.log2(r.dist / 50)));
@@ -226,7 +226,7 @@ export function chanceModel(db, { code, sex, comp, years, time, sigmaYou = 0.012
     for (let s = 0; s < n; s++) {
       const ty = t * (1 + sigmaYou * zY[s]); const zf = zF[s];
       fields.forEach((f, fi) => { let rank = 1; for (let i = 0; i < f.off.length; i++) if (f.off[i] * (1 + sF * zf[i]) < ty) rank++; out[fi].hist[rank]++; out[fi].pts += f.table[rank - 1] || 0; });
-     let rank = 1; const pi = poolIdx[s]; for (let i = 0; i < mField; i++) if (poolOff[pi[i]] * (1 + sF * zf[i]) < ty) rank++;
+      let rank = 1; const pi = poolIdx[s]; for (let i = 0; i < mField; i++) if (poolOff[pi[i]] * (1 + sF * zf[i]) < ty) rank++;
       pooled.hist[rank]++; pooled.pts += tableAvg[rank - 1] || 0;
     }
     const summarize = (h, pts, nScore) => { const tot = n; const p = i => (h[i] || 0) / tot; let eRank = 0; for (let i = 1; i < h.length; i++) eRank += i * (h[i] || 0) / tot; let pS = 0; for (let i = 1; i <= nScore; i++) pS += p(i); return { p1: p(1), p3: p(1) + p(2) + p(3), pS, ePts: pts / tot, eRank, hist: Array.from(h).map(v => v / tot) }; };

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RAIA · natação universitária em dados</title>
 <meta name="description" content="RAIA: visualização computacional da natação InterUSP e TUSCA 2023–2026.">
+
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./vendor/fonts.css">
 <script src="./vendor/react.production.min.js"></script>
@@ -154,8 +155,6 @@ header>button:nth-of-type(2)>span:last-child{display:none}
               <button onClick="{{ startRace }}" style="height:44px;background:#FFD23F;color:#041226;border:0;cursor:pointer;font:900 22px/1 'Big Shoulders Display',sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:2px">{{ startLabel }}</button>
             </div>
           </div>
-
-          
 
           <div ref="{{ liveRef }}" style="pointer-events:none;position:absolute;left:14px;top:104px;width:min(250px,calc(100% - 28px));max-width:calc(100% - 28px);display:{{ liveCardDisplay }};flex-direction:column;gap:8px;padding:10px 14px;background:rgba(4,18,38,.9);border:1px solid rgba(141,179,207,.22);box-shadow:0 10px 30px rgba(0,0,0,.35)"></div>
 
@@ -704,7 +703,7 @@ header>button:nth-of-type(2)>span:last-child{display:none}
 <script type="text/x-dc" data-dc-script data-props="{&quot;mood&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;final&quot;,&quot;dia&quot;,&quot;neon&quot;],&quot;default&quot;:&quot;final&quot;,&quot;tsType&quot;:&quot;'final' | 'dia' | 'neon'&quot;,&quot;section&quot;:&quot;Ambiente&quot;},&quot;crowd&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;calma&quot;,&quot;normal&quot;,&quot;explosiva&quot;],&quot;default&quot;:&quot;normal&quot;,&quot;tsType&quot;:&quot;'calma' | 'normal' | 'explosiva'&quot;,&quot;section&quot;:&quot;Ambiente&quot;},&quot;director&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Transmissão&quot;}}">
 const SW_COLORS = ['#0B3D91', '#041226', '#F4F7FB', '#FFD23F', '#FF5468', '#2FE0F0', '#E69F00', '#009E73', '#CC79A7', '#D55E00', '#56B4E9', '#7A5CFF'];
 const TAB_ICONS = {"on":{"inicio":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23eaf6ff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%207h18M3%2012h18M3%2017h18%22%20stroke-dasharray%3D%223%202%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2212%22%20r%3D%222.2%22%20fill%3D%22%23eaf6ff%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E","vestiario":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23eaf6ff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2013a7%207%200%200%201%2014%200v1H5z%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2215.5%22%20r%3D%222.2%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2215.5%22%20r%3D%222.2%22%2F%3E%3Cpath%20d%3D%22M11.2%2015.5h1.6%22%2F%3E%3C%2Fsvg%3E","arena":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23eaf6ff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2019%207%205h10l3%2014z%22%2F%3E%3Cpath%20d%3D%22M9.5%205%208.5%2019M14.5%205l1%2014M12%205v14%22%2F%3E%3C%2Fsvg%3E","raiox":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23eaf6ff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2213%22%20r%3D%227%22%2F%3E%3Cpath%20d%3D%22M12%2013V9M10%203h4M12%203v3%22%2F%3E%3Cpath%20d%3D%22M7%2013h2l1.5-2%202%204%201.5-2H17%22%2F%3E%3C%2Fsvg%3E","calc":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23eaf6ff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2020v-5h4v5M10%2020V9h4v11M15%2020v-8h4v8%22%2F%3E%3Cpath%20d%3D%22M12%204l1%202%202%20.3-1.5%201.4.4%202.1-1.9-1-1.9%201%20.4-2.1L9%206.3l2-.3z%22%20fill%3D%22%23eaf6ff%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E","obs":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23eaf6ff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2216%22%20r%3D%221.6%22%20fill%3D%22%23eaf6ff%22%2F%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2211%22%20r%3D%221.6%22%20fill%3D%22%23eaf6ff%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%228%22%20r%3D%221.6%22%20fill%3D%22%23eaf6ff%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2215%22%20r%3D%221.6%22%20fill%3D%22%23eaf6ff%22%2F%3E%3Cpath%20d%3D%22M4%2020h16M4%2020V4%22%20%2F%3E%3Cpath%20d%3D%22M9%206c4-3%2011%200%209%206s-9%206-11%203%22%20stroke-dasharray%3D%222%202%22%2F%3E%3C%2Fsvg%3E","metodo":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23eaf6ff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%222.2%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%226%22%20r%3D%222.2%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2218%22%20r%3D%222.2%22%2F%3E%3Cpath%20d%3D%22M8%206h8M7%208l4%208M17%208l-4%208%22%2F%3E%3C%2Fsvg%3E"},"off":{"inicio":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238db3cf%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%207h18M3%2012h18M3%2017h18%22%20stroke-dasharray%3D%223%202%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2212%22%20r%3D%222.2%22%20fill%3D%22%238db3cf%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E","vestiario":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238db3cf%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2013a7%207%200%200%201%2014%200v1H5z%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2215.5%22%20r%3D%222.2%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2215.5%22%20r%3D%222.2%22%2F%3E%3Cpath%20d%3D%22M11.2%2015.5h1.6%22%2F%3E%3C%2Fsvg%3E","arena":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238db3cf%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2019%207%205h10l3%2014z%22%2F%3E%3Cpath%20d%3D%22M9.5%205%208.5%2019M14.5%205l1%2014M12%205v14%22%2F%3E%3C%2Fsvg%3E","raiox":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238db3cf%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2213%22%20r%3D%227%22%2F%3E%3Cpath%20d%3D%22M12%2013V9M10%203h4M12%203v3%22%2F%3E%3Cpath%20d%3D%22M7%2013h2l1.5-2%202%204%201.5-2H17%22%2F%3E%3C%2Fsvg%3E","calc":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238db3cf%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2020v-5h4v5M10%2020V9h4v11M15%2020v-8h4v8%22%2F%3E%3Cpath%20d%3D%22M12%204l1%202%202%20.3-1.5%201.4.4%202.1-1.9-1-1.9%201%20.4-2.1L9%206.3l2-.3z%22%20fill%3D%22%238db3cf%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E","obs":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238db3cf%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2216%22%20r%3D%221.6%22%20fill%3D%22%238db3cf%22%2F%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2211%22%20r%3D%221.6%22%20fill%3D%22%238db3cf%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%228%22%20r%3D%221.6%22%20fill%3D%22%238db3cf%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2215%22%20r%3D%221.6%22%20fill%3D%22%238db3cf%22%2F%3E%3Cpath%20d%3D%22M4%2020h16M4%2020V4%22%20%2F%3E%3Cpath%20d%3D%22M9%206c4-3%2011%200%209%206s-9%206-11%203%22%20stroke-dasharray%3D%222%202%22%2F%3E%3C%2Fsvg%3E","metodo":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238db3cf%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%222.2%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%226%22%20r%3D%222.2%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2218%22%20r%3D%222.2%22%2F%3E%3Cpath%20d%3D%22M8%206h8M7%208l4%208M17%208l-4%208%22%2F%3E%3C%2Fsvg%3E"}};
-const R2 = Number(window.RAIA_RELEASE || 1) >= 2;
+const R2 = Number(window.RAIA_RELEASE || 2) >= 2;
 const TABS = [['inicio', 'Início', '00'], ['vestiario', 'Vestiário', '01'], ['arena', 'Arena 3D', '02'], ['raiox', 'Raio-X', '03'], ['calc', 'Calculadora', '04'], ['obs', 'Observatório', '05'], ['metodo', 'Método', '06']].filter(([k]) => R2 || k !== 'calc');
 const EV_SHORT = { '50L': '50 L', '50C': '50 C', '50P': '50 P', '50B': '50 B', '100L': '100 L', '100M': '100 M', '200L': '200 L', '400L': '400 L', '4x50L': '4×50 L', '4x50M': '4×50 M' };
 const DOCK_TABS = [['res', 'Resultado'], ['fita', 'Fita'], ['passagens', 'Ida × volta'], ['parciais', 'Parciais'], ['breakouts', 'Breakouts'], ['velocidade', 'Velocidade'], ['srdps', 'SR × DPS'], ['bracadas', 'Braçadas'], ['perda', 'Perda vs PRO'], ['marey', 'Espaço-tempo'], ['heat', 'Vantagem'], ['rank', 'Ranking']];
@@ -733,7 +732,7 @@ class Component extends DCLogic {
 
   async componentDidMount() {
     const base = new URL('./', location.href).href;
-     window.__raia = this;
+    window.__raia = this;
     const contaP = window.raiaConta ? window.raiaConta.carregar() : Promise.resolve(null);
     try {
       const [core, sw, ar] = await Promise.all([import(base + 'js/core.js'), import(base + 'js/swimmer.js'), import(base + 'js/arena.js')]);
@@ -861,7 +860,7 @@ class Component extends DCLogic {
     } else if (s.aMode === 'campeoes') {
       for (const c of ['InterUSP', 'TUSCA']) for (const y of [2023, 2024, 2025, 2026]) { const ev = db.findEvent(c, y, s.aCode, s.aSex); if (ev && ev.ok[0]) opp.push(mk(ev.ok[0], `campeão ${c} ${y}`)); }
       title = `${ev0.label} ${sexL} · Campeões de todas as edições`;
-     } else {
+    } else {
       const best = new Map(); for (const r of db.results) { if (r.code !== s.aCode || r.sex !== s.aSex || r.status !== 'OK') continue; if (!isRel && r.ath < 0) continue; const key = isRel ? r.team : r.ath; if (!best.has(key) || r.time < best.get(key).time) best.set(key, r); }
       opp = [...best.values()].sort((a, b) => a.time - b.time).slice(0, 9).map(r => mk(r));
       title = `${ev0.label} ${sexL} · Top histórico (todas as edições)`;
@@ -895,7 +894,7 @@ class Component extends DCLogic {
     const you = res.find(r => r.isYou); const s0 = this.state;
     if (you && window.raiaConta) window.raiaConta.enviarResultado({ code: s0.aCode, sex: s0.aSex, comp: s0.aComp, year: s0.aYear, mode: s0.aMode, pool: s0.aPool, time: you.T, place: you.place, n: res.length }).then(ok => { if (ok && (this.state.dockTab === 'rank' || this.state.dockTab2 === 'rank')) this.drawDock(); });
   }
-   drawRaceCharts() { this.drawDock(); }
+  drawRaceCharts() { this.drawDock(); }
   shortName(n) { const p = String(n || '').split(' ').filter(w => w.length > 2 || /^[A-Z]/.test(w)); return p.length > 1 ? p[0] + ' ' + p[p.length - 1] : (n || ''); }
   compsFor(code, sex) { return ['InterUSP', 'TUSCA'].filter(c => this.db.events.some(e => e.comp === c && e.code === code && e.sex === sex)); }
   arenaEntries() {
@@ -921,7 +920,7 @@ class Component extends DCLogic {
         return { setTime: t => rc.setTime(isFinite(t) ? t : this.arena.race.Tmax) };
       }
       if (!this.M.bc) return null; const es = this.arenaEntries(); if (!es) return null;
-     if (tab === 'perda') { const s = this.state; const sel = (s.follow != null && es.find(e => e.id === 'L' + s.follow)) || es.find(e => e.isYou) || es[1]; const win = es.filter(e => !e.isPro).sort((a, b) => a.plan.T - b.plan.T)[0]; return this.M.bc.perda(el, sel, win === sel ? null : win, o); }
+      if (tab === 'perda') { const s = this.state; const sel = (s.follow != null && es.find(e => e.id === 'L' + s.follow)) || es.find(e => e.isYou) || es[1]; const win = es.filter(e => !e.isPro).sort((a, b) => a.plan.T - b.plan.T)[0]; return this.M.bc.perda(el, sel, win === sel ? null : win, o); }
       return this.M.bc.CHARTS[tab](el, es, o);
     } catch (e) { console.error('RAIA dock: ' + (e && e.message)); return null; }
   }
@@ -931,7 +930,7 @@ class Component extends DCLogic {
     const hov = id => [this.dockApi, this.dockApi2].forEach(a => a && a.highlight && a.highlight(id));
     const o = { onSeek: t => this.seekArena(t), onHover: hov, onPick: id => { const m = /^L(\d+)$/.exec(id || ''); if (m) this.setFollow(+m[1]); }, focus: s.follow != null ? 'L' + s.follow : null, showT: s.lay.t, showS: s.lay.s, showDir: s.lay.dir, unit: s.pUnit };
     this.dockApi = this.dockChart(this.ref('dock').current, s.dockTab, o);
-   if (s.dockTab2 && s.wide) this.dockApi2 = this.dockChart(this.ref('dock2').current, s.dockTab2, o);
+    if (s.dockTab2 && s.wide) this.dockApi2 = this.dockChart(this.ref('dock2').current, s.dockTab2, o);
     const t = this.dockTime(); [this.dockApi, this.dockApi2].forEach(a => a && a.setTime(t));
     const sel = this.ref('d2sel').current; if (sel) sel.value = s.dockTab2 || '';
   }
@@ -1074,7 +1073,7 @@ class Component extends DCLogic {
   setTecCur(patch) {
     const c = this.tc(); const store = { ...(this.state[c.store] || {}) }; const cur = { ...(store[c.key] || {}), ...patch }; Object.keys(cur).forEach(k => { if (cur[k] == null) delete cur[k]; });
     if (Object.keys(cur).length) store[c.key] = cur; else delete store[c.key];
-    this.setState({ [c.store]: store }); if (c.store === 'tec') { try { localStorage.setItem('raia.tec.v1', JSON.stringify(store)); } catch (e) { } window.raiaConta && window.raiaConta.salvarTec(store); }
+    this.setState({ [c.store]: store }); if (c.store === 'tec') { try { localStorage.setItem('raia.tec.v1', JSON.stringify(store)); } catch (e) { } window.raiaConta && window.raiaConta.salvarTec(store);  }
     clearTimeout(this._tecT); this._tecT = setTimeout(() => this.after(() => { if (c.ar) { if (this.state.raceState !== 'racing') this.prepareRace(); } else this.drawRaio(); }), 160);
   }
   myOv(code) { const o = this.state.tec && this.state.tec[code]; if (!o || !this.M || !this.M.core) return null; const out = {}; for (const k of ['rt', 'tk', 'boS', 'uwS', 'boT', 'split', 'strokes']) if (o[k] != null && isFinite(o[k])) out[k] = o[k]; return Object.keys(out).length ? out : null; }
@@ -1176,7 +1175,7 @@ class Component extends DCLogic {
     vals.aShowYears = s.aMode === 'final';
     vals.aYearChips = this.yearsAvail(s.aComp, s.aCode, s.aSex).map(y => chip(s.aYear === y, String(y), () => this.setArena({ aYear: y })));
     const yt = core.parseTime(s.aTime);
-     if (isFinite(yt)) {
+    if (isFinite(yt)) {
       const ref = db.ref[s.aCode + '|' + s.aSex]; const it = ref ? Math.round(1000 * Math.pow(ref / yt, 3)) : null;
       const ev = db.findEvent(s.aComp, s.aYear, s.aCode, s.aSex); const pos = ev ? 1 + ev.ok.filter(r => r.time < yt).length : null;
       vals.aTimeHint = `Índice técnico ${it ?? '—'}`;
@@ -1327,7 +1326,7 @@ class Component extends DCLogic {
         bests: bests.map(r => ({ ev: E[r.code].label, t: core.fmtTime(r.time), w: r.comp + ' ' + r.year, c: core.STROKE_COLORS[r.stroke], watch: () => { const p = { aComp: r.comp, aSex: a.sex, aCode: r.code, aMode: 'final', aYear: r.year, aWatch: true }; const fixed = this.fixArena(p); this.goWith('arena', { ...p, ...fixed, aYear: r.year, setupOpen: false, drawer: null }, () => { this.prepareRace(); setTimeout(() => this.startRace(), 120); }); } })),
         cta: top ? `Desafiar nos ${E[top.code].label} →` : 'Desafiar'
       };
-       vals.challenge = () => { if (!top) return; const p = { aComp: top.comp, aSex: a.sex, aCode: top.code, aMode: 'final', aYear: top.year, aWatch: false }; const fixed = this.fixArena(p); this.goWith('arena', { ...p, ...fixed, setupOpen: true, drawer: null }, () => this.prepareRace()); };
+      vals.challenge = () => { if (!top) return; const p = { aComp: top.comp, aSex: a.sex, aCode: top.code, aMode: 'final', aYear: top.year, aWatch: false }; const fixed = this.fixArena(p); this.goWith('arena', { ...p, ...fixed, setupOpen: true, drawer: null }, () => this.prepareRace()); };
     } else { vals.dr = { name: '', team: '', color: '#eaf6ff', meta: '', kpis: [], bests: [], cta: '' }; vals.challenge = () => { }; }
     vals.closeDrawer = () => this.setState({ drawer: null });
     const sig = db.sigma;
@@ -1351,10 +1350,10 @@ class Component extends DCLogic {
       { n: 'Q1', t: 'O nível está subindo?', a: `IT mediano · InterUSP ${tr('InterUSP')} · TUSCA ${tr('TUSCA')}`, v: 'Nível', go: () => { this.setState({ oA: 'ridge', oB: this.state.oB === 'ridge' ? 'swarm' : this.state.oB }); this.go('obs'); } },
       { n: 'Q2', t: 'InterUSP e TUSCA têm o mesmo nível?', a: `IT mediano ${Math.round(itI)} × ${Math.round(itT)}`, v: 'Enxame', go: () => { this.setState({ oA: 'swarm', oB: this.state.oB === 'swarm' ? 'ridge' : this.state.oB }); this.go('obs'); } },
       { n: 'Q3', t: 'Quem domina cada prova?', a: 'blocos de especialização + ranking', v: 'Matriz', go: () => { this.setState({ oA: 'matrix', oB: 'bump' }); this.go('obs'); } },
-      { n: 'Q4', t: 'Existem perfis de atletas?', a: `k-means em ${s.pcaK} grupos sobre a PCA`, v: 'Perfis', go: () => { this.setState({ oA: 'pca', oB: 'pc' }); this.go('obs'); } },
-      { n: 'Q5', t: 'Os pontos dependem de poucos?', a: 'Lorenz / Gini por equipe', v: 'Concentração', go: () => { this.setState({ oA: 'lorenz', oB: 'bump' }); this.go('obs'); } },
-      { n: 'Q6', t: 'Onde se perde tempo para a elite?', a: this._lossAns || 'calculando…', v: 'Raio-X', go: () => { this.setState({ rMode: 'todas', rMetric: 'start15' }); this.go('raiox'); } }
-    ].filter(q => R2 || (q.n !== 'Q4' && q.n !== 'Q5'));
+      { n: 'Q4', t: 'Onde se perde tempo para a elite?', a: this._lossAns || 'calculando…', v: 'Raio-X', go: () => { this.setState({ rMode: 'todas', rMetric: 'start15' }); this.go('raiox'); } },
+      { n: 'Q5', t: 'Existem perfis de atletas?', a: `k-means em ${s.pcaK} grupos sobre a PCA`, v: 'Perfis', go: () => { this.setState({ oA: 'pca', oB: 'pc' }); this.go('obs'); } },
+      { n: 'Q6', t: 'Os pontos dependem de poucos?', a: 'Lorenz / Gini por equipe', v: 'Concentração', go: () => { this.setState({ oA: 'lorenz', oB: 'bump' }); this.go('obs'); } }
+    ].filter(q => R2 || (q.n !== 'Q5' && q.n !== 'Q6'));
     vals.metBlocks = [
       { t: 'Modelos', c: '#FFD23F', items: [...(R2 ? [`Calculadora: Monte Carlo com 2.500 finais; σ = ${(sig.sigma * 100).toFixed(1).replace('.', ',')}% estimado em ${sig.n} pares de anos seguidos.`] : []), 'Fases: o tempo final é repartido em reação, voo, submerso, nado e viradas; o nível (tempo PRO ÷ tempo) escala breakout, velocidades e frequência.'] },
       { t: 'Interações', c: '#2FE0F0', items: [R2 ? 'Filtros globais, seleção ligada entre visões, zoom semântico, tempo coordenado entre a piscina 3D e os gráficos.' : 'Filtros por competição, ano, sexo, prova e equipe, detalhes sob demanda (tooltips e ficha do atleta), busca por atleta e câmeras da piscina 3D.'] },
@@ -1364,7 +1363,7 @@ class Component extends DCLogic {
       const B = this.M.bio; const f1 = v => v.toFixed(1).replace('.', ','); const f2 = v => v.toFixed(2).replace('.', ',');
       vals.proHead = ['', 'Reação', 'BO saída', 'BO vir.', 'SR'];
       vals.proCells = ['L', 'C', 'B', 'P'].flatMap(k => { const p = B.PRO[k]; return [{ v: { L: 'Livre', C: 'Costas', B: 'Borb.', P: 'Peito' }[k], c: '#eaf6ff', w: 700 }, { v: f2(p.rt[0]) + '\n' + f2(p.rt[1]), c: '#cfe3f2', w: 500 }, { v: f1(p.boS[0]) + '\n' + f1(p.boS[1]), c: '#2FE0F0', w: 500 }, { v: f1(p.boT[0]) + '\n' + f1(p.boT[1]), c: '#2FE0F0', w: 500 }, { v: B.PRO_SR.M[k][50] + '\n' + B.PRO_SR.F[k][50], c: '#cfe3f2', w: 500 }]; });
-     } else { vals.proHead = []; vals.proCells = []; }
+    } else { vals.proHead = []; vals.proCells = []; }
     vals.q = s.q; vals.onQ = e => this.setState({ q: e.target.value });
     const norm = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const qt = norm(s.q).trim().split(/\s+/).filter(Boolean);
@@ -1391,7 +1390,7 @@ class Component extends DCLogic {
     const pickR = (cur, key) => RAIO_CHARTS.map(([k, l, t]) => ({ ...chip(cur === k, l, () => { const other = key === 'rA' ? 'rB' : 'rA'; const p = { [key]: k }; if (this.state[other] === k) p[other] = cur; this.setState(p); this.after(() => this.drawRaio()); }, 'a'), title: t }));
     vals.rPickA = pickR(s.rA, 'rA'); vals.rPickB = pickR(s.rB, 'rB');
     const ctxOk = (s.tecCtx === 'arena' && tab === 'arena') || (s.tecCtx !== 'arena' && tab === 'raiox' && fin);
-     const TI = s.tecOpen && ctxOk ? this.tecInfo() : null; const custom = !!this.myOv(s.rCode);
+    const TI = s.tecOpen && ctxOk ? this.tecInfo() : null; const custom = !!this.myOv(s.rCode);
     vals.tecBtnDisp = fin ? 'block' : 'none'; vals.tecChip = this.chip(s.tecOpen || custom, 'a');
     vals.toggleTec = () => { const open = !(this.state.tecOpen && this.state.tecCtx !== 'arena'); this.setState({ tecOpen: open, tecCtx: 'raio', tecWho: 'you' }); this.after(() => this.drawRaio()); };
     vals.openTecArena = () => { const open = !(this.state.tecOpen && this.state.tecCtx === 'arena'); this.setState({ tecOpen: open, tecCtx: 'arena', tecWho: 'you' }); };

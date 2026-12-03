@@ -12,7 +12,7 @@ export function drawCalc(els, model, opts) {
 
 function curve(el, M, o) {
   const which = o.mode === 'todos' ? 'pool' : 'avg';
-   const W = Math.max(320, el.clientWidth), H = Math.max(240, el.clientHeight || 300);
+  const W = Math.max(320, el.clientWidth), H = Math.max(240, el.clientHeight || 300);
   const m = { l: 44, r: 18, t: 16, b: 34 };
   d3.select(el).selectAll('*').remove();
   const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).style('display', 'block').style('touch-action', 'none');
@@ -23,7 +23,7 @@ function curve(el, M, o) {
   const ln = key => d3.line().x(d => x(d.t)).y(d => y(d[which][key])).curve(d3.curveMonotoneX);
   if (which === 'avg' && M.fields.length > 1) {
     M.fields.forEach((f, i) => {
-       const l = d3.line().x(d => x(d.t)).y(d => y(d.years[i].p1)).curve(d3.curveMonotoneX);
+      const l = d3.line().x(d => x(d.t)).y(d => y(d.years[i].p1)).curve(d3.curveMonotoneX);
       svg.append('path').attr('d', l(M.curve)).attr('fill', 'none').attr('stroke', C1).attr('stroke-width', 1).attr('opacity', 0.28);
     });
   }
@@ -80,7 +80,7 @@ function fields(el, M, o) {
   const hi = Math.max(o.time * 1.03, d3.quantile(all, 0.92));
   const x = d3.scaleLinear([all[0] * 0.985, hi], [m.l, W - m.r]).clamp(true);
   const y = d3.scaleBand(rows.map(f => f.year), [m.t, H - m.b]).padding(0.25);
- svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(7).tickFormat(d => fmtTime(d, 1))).call(styleAxis);
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(7).tickFormat(d => fmtTime(d, 1))).call(styleAxis);
   rows.forEach((f, i) => {
     const py = M.perYear[i]; const yy = y(f.year) + y.bandwidth() / 2;
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yy).attr('y2', yy).attr('stroke', GRID);

@@ -65,7 +65,7 @@
 
   function salvarAvatar(av) {
     if (!conta || !av) return;
-     clearTimeout(tAvatar);
+    clearTimeout(tAvatar);
     const copia = JSON.parse(JSON.stringify(av));
     tAvatar = setTimeout(() => api('PUT', '/api/eu/avatar', { avatar: copia }), 900);
   }
@@ -109,7 +109,7 @@
     fundo.append(caixa);
 
     const fecharModal = () => { if (!modal) return; modal.remove(); modal = null; document.removeEventListener('keydown', onKey, true); };
-     const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); fecharModal(); } };
+    const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); fecharModal(); } };
     fechar.onclick = fecharModal;
     fundo.addEventListener('mousedown', e => { if (e.target === fundo) fecharModal(); });
     document.addEventListener('keydown', onKey, true);
@@ -177,7 +177,7 @@
         cta.type = 'button'; cta.onclick = abrir; lista.append(cta);
       }
     });
-      return { setTime() { }, highlight() { }, cancel() { vivo.cancel = true; } };
+    return { setTime() { }, highlight() { }, cancel() { vivo.cancel = true; } };
   }
 
   window.raiaConta = { carregar, entrar, sair, abrir, salvarAvatar, salvarTec, enviarResultado, desenharRanking, get nome() { return conta ? conta.nome : null; } };

@@ -51,7 +51,7 @@ export class Sound {
     const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(amp, t + attack); g.gain.exponentialRampToValueAtTime(0.0008, t + dur); node.connect(g);
     const p = c.createStereoPanner ? c.createStereoPanner() : null; if (p) { p.pan.value = Math.max(-1, Math.min(1, pan)); g.connect(p); p.connect(this.bus); if (verb) { const vg = c.createGain(); vg.gain.value = verb; p.connect(vg).connect(this.verb); } } else g.connect(this.bus);
     s.start(t, Math.random() * 1.2, dur + 0.1); return { s, l, g, t };
-   }
+  }
   rate(key, ms) { const n = performance.now(); if (n - (this._last[key] || 0) < ms) return false; this._last[key] = n; return true; }
   tone(f, dur, type = 'sine', amp = 0.25, at = 0, verb = 0.2) {
     if (!this.ok()) return; const c = this.ctx, t = c.currentTime + at; const o = c.createOscillator(); o.type = type; o.frequency.value = f;

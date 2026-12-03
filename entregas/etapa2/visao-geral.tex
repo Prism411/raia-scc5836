@@ -1,0 +1,52 @@
+% Visão geral: da súmula às visões coordenadas (Figura 1)
+\begin{tikzpicture}[
+  font=\sffamily, >={Stealth[length=1.8mm]},
+  passo/.style={rounded corners=3pt, draw=icmclinha, fill=white, line width=0.6pt, minimum width=24mm, minimum height=17mm, align=center, inner sep=2pt},
+  num/.style={circle, fill=icmcescuro, text=white, font=\sffamily\bfseries\tiny, minimum size=3.8mm, inner sep=0pt},
+  tit/.style={font=\sffamily\bfseries\scriptsize, text=icmcescuro},
+  sub/.style={font=\sffamily\tiny, text=black!62, align=center},
+  seta/.style={->, draw=icmc, line width=0.8pt},
+  visao/.style={rounded corners=2.5pt, draw=icmclinha, fill=white, line width=0.6pt, minimum width=25mm, minimum height=7.4mm, align=center, font=\sffamily\scriptsize\bfseries, text=icmcescuro, inner sep=1pt},
+  nova/.style={visao, draw=redeGum, fill=propostaclaro, text=redeGum, line width=0.8pt},
+  rot/.style={font=\sffamily\tiny, text=black!60, fill=white, inner sep=1pt},
+]
+% ---------- faixa de cima: etapas ----------
+\fill[icmcclaro, rounded corners=4pt] (-1.55,-1.15) rectangle (15.55,1.25);
+\foreach \i/\x/\t/\s in {
+  1/0/Súmulas/{108 PDFs e a planilha\\do InterUSP 2023--25},
+  2/2.85/Base única/{142 provas · 1.816\\resultados · 504 atletas},
+  3/5.7/Variáveis/{IT, perfil de 8 variáveis\\por atleta, pontos},
+  4/8.55/Oito visões/{d3 e arena 3D,\\duas lado a lado},
+  5/11.4/Respostas/{Q1 a Q4 (1ª entrega)\\Q5 e Q6 (2ª entrega)}} {
+  \node[passo] (p\i) at (\x,0) {};
+  \node[num] at ($(p\i.north west)+(0.18,-0.18)$) {\i};
+  \node[tit] at ($(p\i.center)+(0,0.28)$) {\t};
+  \node[sub] at ($(p\i.center)+(0,-0.3)$) {\s};
+}
+\foreach \a/\b in {1/2,2/3,3/4,4/5} \draw[seta] (p\a.east) -- (p\b.west);
+\node[font=\sffamily\bfseries\scriptsize, text=redeGum, align=left, anchor=west] at (12.75,0.32) {novo nesta\\entrega:};
+\node[font=\sffamily\tiny, text=black!62, align=left, anchor=west] at (12.75,-0.38) {4 visões, 7 interações,\\calculadora e Q5, Q6};
+
+% ---------- faixa de baixo: coordenação ----------
+\node[rounded corners=4pt, fill=icmcescuro, text=white, align=center, minimum width=40mm, minimum height=13mm, font=\sffamily\bfseries\scriptsize] (sel) at (6.7,-3.6)
+  {Estado de seleção único\\[1pt]{\mdseries\tiny resultados · atletas · equipes}};
+\node[visao] (v1) at (0.4,-2.35) {Nível};
+\node[visao] (v2) at (0.4,-3.2) {Enxame};
+\node[visao] (v3) at (0.4,-4.05) {Ranking};
+\node[visao] (v4) at (0.4,-4.9) {Equipe × prova};
+\node[nova] (v5) at (13.0,-2.35) {Perfis};
+\node[nova] (v6) at (13.0,-3.2) {Coordenadas};
+\node[nova] (v7) at (13.0,-4.05) {Combinações};
+\node[nova] (v8) at (13.0,-4.9) {Concentração};
+\draw[<->, draw=icmc, line width=0.7pt] (v1.east) to[out=0, in=180] node[rot, pos=0.06, anchor=south west] {destaque} (sel.west);
+\draw[<->, draw=redeGum, line width=0.9pt] (v2.east) to[out=0, in=180] node[rot, pos=0.06, anchor=south west, text=redeGum] {pincel} (sel.west);
+\draw[<->, draw=icmc, line width=0.7pt] (v3.east) to[out=0, in=180] node[rot, pos=0.06, anchor=south west] {destaque} (sel.west);
+\draw[<->, draw=icmc, line width=0.7pt] (v4.east) to[out=0, in=180] node[rot, pos=0.06, anchor=south west] {destaque} (sel.west);
+\draw[<->, draw=redeGum, line width=0.9pt] (v5.west) to[out=180, in=0] node[rot, pos=0.06, anchor=south east, text=redeGum] {laço · zoom semântico} (sel.east);
+\draw[<->, draw=redeGum, line width=0.9pt] (v6.west) to[out=180, in=0] node[rot, pos=0.06, anchor=south east, text=redeGum] {faixa nos eixos} (sel.east);
+\draw[<->, draw=redeGum, line width=0.9pt] (v7.west) to[out=180, in=0] node[rot, pos=0.06, anchor=south east, text=redeGum] {clique na corda} (sel.east);
+\draw[<->, draw=redeGum, line width=0.9pt] (v8.west) to[out=180, in=0] node[rot, pos=0.06, anchor=south east, text=redeGum] {hover na legenda} (sel.east);
+\node[font=\sffamily\tiny, text=black!55] at (0.4,-1.68) {visões da 1ª entrega};
+\node[font=\sffamily\tiny\bfseries, text=redeGum] at (13.0,-1.68) {visões novas};
+\node[font=\sffamily\tiny, text=black!60, align=center] at (6.7,-4.85) {uma seleção feita em qualquer visão\\redesenha as outras sete};
+\end{tikzpicture}
