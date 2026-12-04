@@ -6,7 +6,7 @@
 
 Monte seu nadador, nade contra os finalistas reais e investigue as provas com visões coordenadas.
 
-[**raia.jaderlouis.com.br**](https://raia.jaderlouis.com.br) · 2ª entrega: [relatório (PDF)](entregas/etapa2/relatorio.pdf) e [vídeo](https://github.com/Prism411/raia-scc5836/releases/tag/v2.0.0) · 1ª entrega: [relatório (PDF)](entregas/etapa1/relatorio.pdf) e [vídeo](https://www.youtube.com/watch?v=95Qi5o8GiNw)
+[**raia.jaderlouis.com.br**](https://raia.jaderlouis.com.br) · 2ª entrega: [relatório (PDF)](entregas/etapa2/relatorio.pdf) e [vídeo](https://youtu.be/7IsXGvuXwZ8) · 1ª entrega: [relatório (PDF)](entregas/etapa1/relatorio.pdf) e [vídeo](https://www.youtube.com/watch?v=95Qi5o8GiNw)
 
 Jáder Louis de Souza Gonçalves (nº USP 17753116) · SCC5836 Visualização Computacional, prof. Jean R. Ponciano · ICMC-USP, 2026
 
@@ -38,7 +38,7 @@ Jáder Louis de Souza Gonçalves (nº USP 17753116) · SCC5836 Visualização Co
 | Etapa | Data | Material |
 |---|---|---|
 | 1ª entrega | 15/11/2026 | [relatório](entregas/etapa1/relatorio.pdf) ([fonte LaTeX](entregas/etapa1/relatorio.tex)), [vídeo](https://www.youtube.com/watch?v=95Qi5o8GiNw), código e dados deste repositório |
-| 2ª entrega | 03/12/2026 | [relatório](entregas/etapa2/relatorio.pdf) ([fonte LaTeX](entregas/etapa2/relatorio.tex)), [vídeo](https://github.com/Prism411/raia-scc5836/releases/tag/v2.0.0), código e dados deste repositório |
+| 2ª entrega | 03/12/2026 | [relatório](entregas/etapa2/relatorio.pdf) ([fonte LaTeX](entregas/etapa2/relatorio.tex)), [vídeo](https://youtu.be/7IsXGvuXwZ8), código e dados deste repositório |
 
 Cada entrega tem uma versão marcada no GitHub: [v1.0.0](https://github.com/Prism411/raia-scc5836/releases/tag/v1.0.0) (1ª entrega) e [v2.0.0](https://github.com/Prism411/raia-scc5836/releases/tag/v2.0.0) (2ª entrega). A variável `RAIA_RELEASE` define o que a interface mostra.
 
